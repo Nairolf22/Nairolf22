@@ -36,4 +36,19 @@ ratings:
     score: 0.5
     text: "Der klare Tiefpunkt des Besuchs. Auf eine rund 20-minütige Wartezeit folgten eine fehlende Story-Einführung und ein mangelhaft zurückgesetzter Raum, in dem fast alle Türen und Behältnisse schlicht offenstanden. Während des Spiels fand praktisch keine aktive Spielbegleitung statt: Die Gruppe konnte zu Beginn gefühlt zehn Minuten lang unbemerkt durch die späteren Bereiche laufen und Aufgaben vorwegnehmen, bevor überhaupt jemand eingriff und alle zurückschickte. Hinweise kamen unpersönlich vom Band, auf das Betätigen des Rufknopfs folgte eine genervte Reaktion, und trotz dieser gravierenden Mängel wurde keinerlei Kulanz angeboten. Dass es nicht bei 0,0 Punkten bleibt, ist lediglich dem sympathischen Mitarbeiter am Ende zu verdanken, der zumindest noch freundlich verabschiedete und Fotos machte."
 summary: "„Aladdin“ ist leider ein Paradebeispiel für verschenktes Potenzial. Eigentlich bringt der Raum mit seiner weitläufigen, stimmungsvollen Kulisse und vielen abwechslungsreichen Rätseln alle Voraussetzungen für ein richtig gutes Abenteuer mit. In unserem Durchgang wurde dieser starke Ansatz jedoch durch einen massiven Ausfall beim Service zunichtegemacht: Durch die fehlende Story-Einführung, einen unsauber vorbereiteten Raum und eine kaum vorhandene Spielbegleitung geriet der gesamte Ablauf völlig durcheinander. Zusammen mit unnötigen Schönheitsfehlern wie offen sichtbarer Technik, teils abgenutzten Requisiten und einem eiskalten Startraum überwiegt am Ende die Enttäuschung – mit besserer Pflege und engagierter Betreuung wäre hier deutlich mehr drin gewesen."
+facts:
+  players: "2–6 Personen"
+  duration: "90 Minuten"
+  difficulty: "Schwer (4,5/5)"
+  age: "Ab 12 Jahren"
+  scare: "Kein Horror / Familienfreundlich"
+  theme: "Abenteuer (1001 Nacht)"
+pros:
+  - "Weitläufige Kulisse mit Marktplatz-Balkon, Hängebrücke und Ebenenwechsel"
+  - "Viele abwechslungsreiche, teils mehrstufige Rätselaufgaben"
+  - "Stimmungsvoller orientalischer Einstieg mit passender Ausleuchtung"
+cons:
+  - "Mangelhaft vorbereiteter Raum und fehlende Story-Einführung"
+  - "Kaum aktive Spielbegleitung und unpersönliche Tipps vom Band"
+  - "Sichtbare Kabel, abgenutzte Requisiten und eiskalter Startraum"
 ---

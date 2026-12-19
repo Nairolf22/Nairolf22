@@ -36,4 +36,17 @@ ratings:
     text: "Der Service war professionell und herzlich, wie wir es von diesem Anbieter gewohnt sind. Besonders positiv ist, dass die Spielleitung „in-character“ agierte, was die gruselige Grundstimmung des Raums perfekt unterstützte. Die Tipps wurden punktgenau und gut dosiert gegeben, sodass wir uns jederzeit gut betreut fühlten, ohne dass das Gefühl der Eigenleistung verloren ging. Die Betreuung vor und nach dem Spiel rundete das Erlebnis hervorragend ab."
     
 summary: "Ein absolutes Highlight für Fans von atmosphärischem Nervenkitzel. Der Raum besticht durch eine kinoreife Kulisse und eine extrem dichte und dennoch breitentaugliche Horror-Atmosphäre, die in Sachen Immersion und Ausstattung neue Maßstäbe setzt. Trotz kleinerer Details im Rätseldesign bietet das Erlebnis ein rundum packendes Gesamtpaket, das durch eine stimmige Story und einen engagierten Service perfekt abgerundet wird – ein Pflichtbesuch für jede Gruppe, die ein intensives und technisch beeindruckendes Escape-Abenteuer sucht."
+facts:
+  players: "2–6 Personen"
+  duration: "60 Minuten"
+  difficulty: "Anspruchsvoll"
+  age: "Ab 16 Jahren (ab 12 mit Erw.)"
+  scare: "Horror & Grusel"
+  theme: "Psychiatrie / Horror"
+pros:
+  - "Kinoreife Kulisse über mehrere Räume mit dynamischen Umbauten"
+  - "Extrem dichte, gut ausbalancierte Grusel-Atmosphäre"
+  - "Starker In-Character-Service und punktgenaue Hinweise"
+cons:
+  - "Kleine Unstimmigkeit und ein teils defektes Rätsel beim Test"
 ---

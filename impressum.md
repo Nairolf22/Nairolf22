@@ -1,8 +1,9 @@
 ---
 layout: default
-title: Impressum & Datenschutz
-description: "Impressum und Datenschutzerklärung von The Escape Archive."
+title: "Impressum & Datenschutz"
+description: "Impressum und Datenschutzerklärung von The Escape Archive gemäß DDG und DSGVO."
 permalink: /impressum/
+last_modified_at: 2026-10-17
 ---
 
 <div class="review-dossier" style="font-family: 'Courier New', Courier, 'Lucida Sans Typewriter', 'Lucida Typewriter', monospace; line-height: 1.6; color: #333;">
@@ -35,7 +36,7 @@ permalink: /impressum/
 
         <br>
         
-        <h3 style="color: var(--rust-primary, #a0522d); border-bottom: 1px dashed #ccc; padding-bottom: 5px; margin-top: 30px;">Haftungsausschluss</h3>
+        <h2 style="color: var(--rust-primary, #a0522d); border-bottom: 1px dashed #ccc; padding-bottom: 5px; margin-top: 30px; font-size: 1.17rem;">Haftungsausschluss</h2>
         
         <p><strong>Haftung für Inhalte</strong><br>
         Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7 Abs.1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.</p>

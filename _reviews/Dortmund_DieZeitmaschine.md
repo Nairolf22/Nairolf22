@@ -35,4 +35,17 @@ summary: "Eine runde, stimmige Zeitreise mit soliden Rätseln und gutem Flow, di
 <br><br>
     Empfehlung an andere Spieler: Gut geeignet für 3–5 Personen mit etwas Spielerfahrung, die einen klassischen, gut geführten Escape Room ohne Horror suchen; als Erst‑ oder Zweitraum bei enigmania auf jeden Fall empfehlenswert.
 "
+facts:
+  players: "4–12 Personen"
+  duration: "60 Minuten"
+  difficulty: "Mittel"
+  age: "Ab 14 Jahren (ab 12 mit Erw.)"
+  scare: "Kein Horror"
+  theme: "Sci-Fi & Zeitreise"
+pros:
+  - "Stimmiges Labor-Setting mit zuverlässig funktionierender Technik"
+  - "Faire, abwechslungsreiche Logik- und Mechanikrätsel mit gutem Flow"
+  - "Freundlicher Empfang und gut getimte Hinweise der Spielleitung"
+cons:
+  - "Wenig echte Überraschungen oder spektakuläre Spezialeffekte"
 ---

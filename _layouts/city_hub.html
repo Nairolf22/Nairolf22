@@ -3,15 +3,17 @@ layout: default
 ---
 
 {% assign current_city = page.city %}
-{% assign city_reviews = site.reviews | where: "location.city", current_city | where_exp: "item", "item.online != true" %}
-
+{% assign city_reviews = site.reviews | where: "location.city", current_city | where_exp: "item", "item.online != true" | sort_by_rating %}
+{% assign completed_city_reviews = city_reviews | where_exp: "item", "item.pending != true" | where_exp: "item", "item.planned != true" %}
 {% assign room_count = city_reviews.size %}
+{% assign city_intro = site.data.city_intros[current_city] %}
+{% assign nrw_cities = "Aachen,Bochum,Bonn,Bottrop,Dorsten,Dortmund,Düsseldorf,Gelsenkirchen,Hagen,Köln,Krefeld,Lüdenscheid,Meinerzhagen,Mönchengladbach,Wuppertal" | split: "," %}
 
 <div class="review-dossier">
 
     <div class="mission-briefing">
         <h1>Escape Rooms in {{ current_city }}</h1>
-        <h3>// REGIONALES ARCHIV & TESTBERICHTE</h3>
+        <p class="briefing-kicker">// REGIONALES ARCHIV &amp; TESTBERICHTE</p>
         
         <div class="seo-text">
             <p>
@@ -19,25 +21,59 @@ layout: default
                 Aktuell haben wir hier <strong>{{ room_count }}</strong> {% if room_count == 1 %}Akte{% else %}Akten{% endif %} angelegt.
                 Unten findest du alle getesteten Escape Rooms in dieser Stadt, sortiert nach unserer Bewertung.
             </p>
-            <p style="font-size: 0.9rem; color: #888;">
-                Suchen Sie gezielt nach <a href="/karte/" style="color: var(--rust-light);">Standorten auf der Karte</a>?
+            <p style="font-size: 0.9rem; color: #555;">
+                Suchst du gezielt nach <a href="/karte/" style="color: var(--rust-primary); font-weight: bold; text-decoration: underline;">Standorten auf der Karte</a>?
             </p>
         </div>
+
+        {% if city_intro %}
+        <div class="city-editorial-intro">
+            <p style="margin: 0;">{{ city_intro }}</p>
+        </div>
+        {% endif %}
     </div>
 
-    <hr style="border: 0; border-top: 2px dashed #444; margin: 3rem 0;">
+    {% if completed_city_reviews.size >= 2 %}
+    <section class="city-compare-section" aria-labelledby="city-compare-heading">
+        <h2 id="city-compare-heading">Kurzvergleich: Escape Rooms in {{ current_city }}</h2>
+        <div class="city-compare-wrap">
+            <table class="city-compare-table">
+                <caption>Rangliste der getesteten Räume in {{ current_city }} nach Gesamtwertung</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Platz</th>
+                        <th scope="col">Raum</th>
+                        <th scope="col">Anbieter</th>
+                        <th scope="col">Spieler</th>
+                        <th scope="col">Dauer</th>
+                        <th scope="col">Wertung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rev in completed_city_reviews %}
+                    {% assign c_avg = rev | review_avg %}
+                    <tr>
+                        <td>#{{ forloop.index }}</td>
+                        <td><a href="{{ rev.url }}">{{ rev.title }}</a>{% if rev.closed %} <small>(geschlossen)</small>{% endif %}</td>
+                        <td>{{ rev.provider }}</td>
+                        <td>{{ rev.facts.players | default: "–" }}</td>
+                        <td>{{ rev.facts.duration | default: "–" }}</td>
+                        <td><strong>★ {{ c_avg | round: 1 }} / 5</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {% endif %}
+
+    <hr style="border: 0; border-top: 2px dashed #444; margin: 2.5rem 0;">
+
+    <h2 class="city-hub-grid-heading">Alle Akten in {{ current_city }}</h2>
 
     <div class="card-grid">
-        
-        {% assign sorted_reviews = "" | split: "" %}
-        
-        {% assign sorted_reviews = city_reviews | sort: 'visit_date' | reverse %}
-
-        {% for review in sorted_reviews %}
-        
-            {% assign r = review.ratings %}
-            {% assign sum = r.atmosphere.score | plus: r.story.score | plus: r.puzzles.score | plus: r.scenery.score | plus: r.gamemaster.score %}
-            {% assign calculated_avg = sum | divided_by: 5.0 %}
+        {% for review in city_reviews %}
+            {% assign calculated_avg = review | review_avg %}
 
             <a href="{{ review.url }}" class="room-card-link">
                 <article class="room-card {% if review.online %}online-card{% elsif review.outdoor %}outdoor-card{% endif %}">
@@ -64,7 +100,7 @@ layout: default
 
                         {% if review.badge %}
                             <div class="card-badge-image-container">
-                                <img src="/assets/images/{{ review.badge }}.png" class="card-badge-img" alt="Badge">
+                                <img src="/assets/images/{{ review.badge }}.webp" class="card-badge-img" alt="Badge" width="68" height="68" loading="lazy">
                             </div>
                         {% endif %}
                     </div>
@@ -96,7 +132,30 @@ layout: default
         {% endfor %}
     </div>
 
-    <div style="margin-top: 3rem; text-align: center;">
+    {% assign nearby = site.reviews | nearby_city_reviews: current_city, 4 %}
+    {% if nearby.size > 0 %}
+    <section class="related-rooms-box" aria-labelledby="nearby-rooms-heading">
+        <h2 id="nearby-rooms-heading">Weitere getestete Escape Rooms im Umkreis</h2>
+        <div class="related-rooms-grid">
+            {% for item in nearby %}
+            {% assign rel = item.doc %}
+            {% assign rel_avg = rel | review_avg %}
+            <a href="{{ rel.url }}" class="related-room-link">
+                <span class="related-room-title">{{ rel.title }}</span>
+                <span class="related-room-meta">
+                    {{ rel.location.city }}{% if item.distance_km and item.distance_km > 0 %} (ca. {{ item.distance_km }} km){% endif %} • ★ {{ rel_avg | round: 1 }}/5
+                </span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <div style="margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+        {% if nrw_cities contains current_city %}
+        <a href="/escape-rooms-nrw/" class="btn-back">Alle Escape Rooms in NRW</a>
+        {% endif %}
+        <a href="/city/" class="btn-back">Alle Städte-Archive</a>
         <a href="/archiv/" class="btn-back">← Zurück zum kompletten Archiv</a>
     </div>
 

@@ -1,8 +1,9 @@
 ---
 layout: default
-title: Die Top 5 der Kulisse
-description: "Die beeindruckendsten Kulissen: Unsere Top 5 Escape Rooms mit spektakulärem Setdesign und Atmosphäre."
+title: "Top 5 Escape Rooms: Beste Kulisse"
+description: "Die beeindruckendsten Kulissen im Test: Unsere Top 5 Escape Rooms mit kinoreifem Setdesign, authentischen Materialien und stimmungsvollem Licht."
 permalink: /hall-of-fame/top-scenery/
+last_modified_at: 2026-12-19
 ---
 
 {% assign ranked_rooms = "" %}

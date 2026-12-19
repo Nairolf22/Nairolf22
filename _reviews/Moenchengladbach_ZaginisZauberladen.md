@@ -35,4 +35,17 @@ ratings:
     text: "Wir wurden sehr freundlich und passend 'schrullig' empfangen. Die Spielleitung blieb konsequent in ihrer Rolle, was den Einstieg sehr atmosphärisch machte. Einziges kleines Manko war die Akustik des Hinweisgebers, der manchmal schwer zu verstehen war, weshalb wir öfter nachfragen mussten – das Gimmick an sich war aber genial."
     
 summary: "Ein fantastischer Einsteiger-Raum mit Harry Potter Vibes, der besonders durch seine Detailverliebtheit und die magische Atmosphäre besticht. Wer Lust auf eine Reise durch verschiedene Ebenen und ein stimmiges Zauber-Setting hat, ist hier genau richtig."
+facts:
+  players: "2–7 Personen"
+  duration: "60 Minuten"
+  difficulty: "Mittel (einsteigerfreundlich)"
+  age: "Ab 12 Jahren"
+  scare: "Kein Horror / Familienfreundlich"
+  theme: "Magie & Zauberei"
+pros:
+  - "Herausragende, magische Immersion über mehrere Ebenen und Zeiten"
+  - "Sehr detailverliebte Kulisse und kreative manuelle Mechanismen"
+  - "Paralleles Rätseln und wunderbar schrullige In-Character-Leitung"
+cons:
+  - "Hinweisgeber war akustisch stellenweise schwer zu verstehen"
 ---

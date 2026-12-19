@@ -2,8 +2,7 @@
 layout: default
 ---
 {% assign r = page.ratings %}
-{% assign sum = r.atmosphere.score | plus: r.story.score | plus: r.puzzles.score | plus: r.scenery.score | plus:
-r.gamemaster.score %}
+{% assign sum = r.atmosphere.score | plus: r.story.score | plus: r.puzzles.score | plus: r.scenery.score | plus: r.gamemaster.score %}
 {% assign calculated_avg = sum | divided_by: 5.0 %}
 
 <style>
@@ -101,7 +100,7 @@ r.gamemaster.score %}
     <div class="closed-alert">
         <div class="stamp-inactive">AKTE GESCHLOSSEN</div>
         <p style="margin-top: 10px; margin-bottom: 0; font-size: 0.9rem; color: #333; font-weight: bold;">
-            ⚠ Dieser Raum ist dauerhaft geschlossen und nicht mehr buchbar. <br>
+            <span aria-hidden="true">⚠</span> Dieser Raum ist dauerhaft geschlossen und nicht mehr buchbar. <br>
             Der Bericht dient nur noch historischen Archivzwecken.
         </p>
     </div>
@@ -154,8 +153,7 @@ r.gamemaster.score %}
                 <p>
                     <strong>Ermittler:</strong>
                     {% for participant in page.participants %}<a href="/team/#{{ participant | slugify }}"
-                        class="investigator-link">{{ participant }}</a>{% unless forloop.last %}, {% endunless %}{%
-                    endfor %}
+                        class="investigator-link">{{ participant }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
                 </p>
             </div>
             {% endunless %}
@@ -213,12 +211,62 @@ r.gamemaster.score %}
             <img src="/assets/images/{{ img }}" alt="Beweisfoto: {% if page.online %}Online Escape{% elsif page.outdoor %}Outdoor Game{% else %}Escape Room{% endif %} {{ page.title }} bei {{ page.provider }}{% if page.online != true and page.location.city %} in {{ page.location.city }}{% endif %}" class="polaroid-photo" width="600" height="450" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
             {% if forloop.first and page.badge %}
             <div class="dossier-photo-badge">
-                <img src="/assets/images/{{ page.badge }}.png" alt="Auszeichnung: {{ page.badge }}" class="dossier-photo-badge-img" width="125" height="115">
+                <img src="/assets/images/{{ page.badge }}.webp" alt="Auszeichnung: {{ page.badge }}" class="dossier-photo-badge-img" width="125" height="115">
             </div>
             {% endif %}
         </div>
         {% endfor %}
     </div>
+    {% endif %}
+
+    {% if page.facts %}
+    <section class="dossier-facts" aria-labelledby="facts-heading">
+        <h2 id="facts-heading" class="dossier-facts-title">Raum-Steckbrief auf einen Blick</h2>
+        <dl class="facts-grid">
+            {% if page.facts.players %}
+            <div class="facts-item">
+                <dt>Spieleranzahl</dt>
+                <dd>{{ page.facts.players }}</dd>
+            </div>
+            {% endif %}
+            {% if page.facts.duration %}
+            <div class="facts-item">
+                <dt>Spielzeit</dt>
+                <dd>{{ page.facts.duration }}</dd>
+            </div>
+            {% endif %}
+            {% if page.facts.distance %}
+            <div class="facts-item">
+                <dt>Strecke</dt>
+                <dd>{{ page.facts.distance }}</dd>
+            </div>
+            {% endif %}
+            {% if page.facts.difficulty %}
+            <div class="facts-item">
+                <dt>Schwierigkeit</dt>
+                <dd>{{ page.facts.difficulty }}</dd>
+            </div>
+            {% endif %}
+            {% if page.facts.age %}
+            <div class="facts-item">
+                <dt>Altersempfehlung</dt>
+                <dd>{{ page.facts.age }}</dd>
+            </div>
+            {% endif %}
+            {% if page.facts.scare %}
+            <div class="facts-item">
+                <dt>Gruselfaktor</dt>
+                <dd>{{ page.facts.scare }}</dd>
+            </div>
+            {% endif %}
+            {% if page.facts.theme %}
+            <div class="facts-item">
+                <dt>Genre / Thema</dt>
+                <dd>{{ page.facts.theme }}</dd>
+            </div>
+            {% endif %}
+        </dl>
+    </section>
     {% endif %}
 
     <hr style="border: 0; border-top: 1px dashed #999; margin: 2rem 0;">
@@ -249,7 +297,7 @@ r.gamemaster.score %}
     {% else %}
 
     <div class="criterion">
-        <h3>{% if page.outdoor %}Atmosphäre und Umgebung{% else %}Atmosphäre & Immersion{% endif %}</h3>
+        <h2>{% if page.outdoor %}Atmosphäre und Umgebung{% else %}Atmosphäre &amp; Immersion{% endif %}</h2>
         <div class="stars" style="--score: {{ page.ratings.atmosphere.score }};">★★★★★</div>
         <div class="criterion-text">
             {{ page.ratings.atmosphere.text }}
@@ -257,7 +305,7 @@ r.gamemaster.score %}
     </div>
 
     <div class="criterion">
-        <h3>Story & Storytelling</h3>
+        <h2>Story &amp; Storytelling</h2>
         <div class="stars" style="--score: {{ page.ratings.story.score }};">★★★★★</div>
         <div class="criterion-text">
             {{ page.ratings.story.text }}
@@ -265,7 +313,7 @@ r.gamemaster.score %}
     </div>
 
     <div class="criterion">
-        <h3>Rätseldesign & Logik</h3>
+        <h2>Rätseldesign &amp; Logik</h2>
         <div class="stars" style="--score: {{ page.ratings.puzzles.score }};">★★★★★</div>
         <div class="criterion-text">
             {{ page.ratings.puzzles.text }}
@@ -273,7 +321,7 @@ r.gamemaster.score %}
     </div>
 
     <div class="criterion">
-        <h3>{% if page.online %}Gestaltung & Technik{% elsif page.outdoor %}Routenführung{% else %}Kulisse & Ausstattung{% endif %}</h3>
+        <h2>{% if page.online %}Gestaltung &amp; Technik{% elsif page.outdoor %}Routenführung{% else %}Kulisse &amp; Ausstattung{% endif %}</h2>
         <div class="stars" style="--score: {{ page.ratings.scenery.score }};">★★★★★</div>
         <div class="criterion-text">
             {{ page.ratings.scenery.text }}
@@ -281,16 +329,41 @@ r.gamemaster.score %}
     </div>
 
     <div class="criterion">
-        <h3>{% if page.online %}Hinweissystem & Support{% elsif page.outdoor %}Support und Feedback{% else %}Gamemaster & Service{% endif %}</h3>
+        <h2>{% if page.online %}Hinweissystem &amp; Support{% elsif page.outdoor %}Support und Feedback{% else %}Gamemaster &amp; Service{% endif %}</h2>
         <div class="stars" style="--score: {{ page.ratings.gamemaster.score }};">★★★★★</div>
         <div class="criterion-text">
             {{ page.ratings.gamemaster.text }}
         </div>
     </div>
 
+    {% if page.pros.size > 0 or page.cons.size > 0 %}
+    <div class="dossier-pros-cons">
+        {% if page.pros.size > 0 %}
+        <section class="pros-box" aria-labelledby="pros-heading">
+            <h2 id="pros-heading">Stärken</h2>
+            <ul class="pros-cons-list">
+                {% for pro in page.pros %}
+                <li><span class="pros-cons-marker" aria-hidden="true">✓</span><span>{{ pro }}</span></li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+        {% if page.cons.size > 0 %}
+        <section class="cons-box" aria-labelledby="cons-heading">
+            <h2 id="cons-heading">Schwächen</h2>
+            <ul class="pros-cons-list">
+                {% for con in page.cons %}
+                <li><span class="pros-cons-marker" aria-hidden="true">✗</span><span>{{ con }}</span></li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </div>
+    {% endif %}
+
     <div class="verdict">
-        <h3 data-nosnippet style="margin-top:0; color: var(--rust-light);">FAZIT DES ERMITTLERS:</h3>
-        <p>{{ page.summary }}</p>
+        <h2 data-nosnippet style="margin-top:0; color: var(--rust-light); font-size: 1.15rem;">FAZIT DES ERMITTLERS:</h2>
+        <p style="margin-bottom: 0;">{{ page.summary }}</p>
     </div>
 
     {% endif %}
@@ -312,20 +385,20 @@ r.gamemaster.score %}
       
       <summary class="provider-widget-summary">
         <div class="summary-left">
-          <span class="summary-badge-icon">🏢</span>
+          <span class="summary-badge-icon" aria-hidden="true">🏢</span>
           <div class="summary-text-block">
             <span class="summary-title">Du bist Betreiber von „{{ page.title }}“?</span>
             <span class="summary-subtitle">Offizielles Test-Siegel / Widget für deine Website einbinden</span>
           </div>
         </div>
         <div class="summary-right">
-          <span class="summary-toggle-pill">Widget konfigurieren <span class="summary-chevron">▾</span></span>
+          <span class="summary-toggle-pill">Widget konfigurieren <span class="summary-chevron" aria-hidden="true">▾</span></span>
         </div>
       </summary>
 
       <div class="provider-widget-content">
         <div class="widget-intro">
-          <h3>🏢 Offizielles Test-Siegel für Betreiber</h3>
+          <h3><span aria-hidden="true">🏢</span> Offizielles Test-Siegel für Betreiber</h3>
           <p>
             Binde dieses offizielle Bewertungssiegel kostenlos auf deiner Website ein, um deinen Besuchern die verifizierte Testwertung des Tester-Teams <strong>Die Anrufbeantworter</strong> (The Escape Archive) zu präsentieren.
           </p>
@@ -366,7 +439,7 @@ r.gamemaster.score %}
 
         <!-- Code Textarea -->
         <div class="widget-code-container">
-          <label style="display: block; font-size: 0.8rem; text-transform: uppercase; color: #888; margin-bottom: 6px; font-family: 'Courier New', monospace; font-weight: bold;">
+          <label for="widgetCodeTextarea" style="display: block; font-size: 0.8rem; text-transform: uppercase; color: #888; margin-bottom: 6px; font-family: 'Courier New', monospace; font-weight: bold;">
             Einbettungscode (Kopieren &amp; auf deiner Website einfügen):
           </label>
           <textarea id="widgetCodeTextarea" class="widget-code-textarea" readonly spellcheck="false"></textarea>
@@ -375,7 +448,7 @@ r.gamemaster.score %}
         <div class="widget-actions-bar">
           <span class="widget-hint">✓ Sicher &amp; direkt an dieses Raum-Dossier gekoppelt.</span>
           <button type="button" id="btnCopyWidget" class="btn-copy-widget">
-            📋 Code kopieren
+            <span aria-hidden="true">📋</span> Code kopieren
           </button>
         </div>
       </div>
@@ -383,22 +456,19 @@ r.gamemaster.score %}
     {% endif %}
 
     {% if siblings.size > 0 %}
-    <div style="margin-top: 3rem; background: #e8e8e8; border: 1px dashed #666; padding: 1rem;">
-        <h3 style="margin-top: 0; font-size: 0.9rem; text-transform: uppercase; color: #555;">
+    <div style="margin-top: 3rem; background: #e8e8e8; border: 1px dashed #666; padding: 1.15rem; border-radius: 4px;">
+        <h2 style="margin-top: 0; font-size: 0.92rem; text-transform: uppercase; color: #333;">
             Weitere getestete Räume bei „{{ page.provider }}“:
-        </h3>
+        </h2>
         <ul style="list-style: none; padding: 0; margin: 0;">
             {% for room in siblings %}
             <li style="margin-bottom: 0.5rem; border-bottom: 1px dotted #ccc; padding-bottom: 0.5rem;">
                 <a href="{{ room.url }}" style="font-weight: bold; color: var(--rust-primary); text-decoration: none;">
-                    📂 {{ room.title }}{% if room.online %} (Online){% elsif room.location.city %} ({{ room.location.city }}){% endif %}
+                    <span aria-hidden="true">📂</span> {{ room.title }}{% if room.online %} (Online){% elsif room.location.city %} ({{ room.location.city }}){% endif %}
                 </a>
                 {% unless room.pending or room.planned %}
-                <span style="font-size: 0.8rem; color: #666;">
-                    {% assign s_r = room.ratings %}
-                    {% assign s_sum = s_r.atmosphere.score | plus: s_r.story.score | plus: s_r.puzzles.score | plus:
-                    s_r.scenery.score | plus: s_r.gamemaster.score %}
-                    {% assign s_avg = s_sum | divided_by: 5.0 %}
+                <span style="font-size: 0.82rem; color: #555;">
+                    {% assign s_avg = room | review_avg %}
                     (★ {{ s_avg | round: 1 }}/5)
                 </span>
                 {% endunless %}
@@ -408,9 +478,28 @@ r.gamemaster.score %}
     </div>
     {% endif %}
 
+    {% assign related = site.reviews | related_reviews: page, 4 %}
+    {% if related.size > 0 %}
+    <section class="related-rooms-box" aria-labelledby="related-rooms-heading">
+        <h2 id="related-rooms-heading">{% if page.online %}Weitere Empfehlungen aus dem Archiv{% else %}Weitere getestete Räume in der Nähe &amp; Empfehlungen{% endif %}</h2>
+        <div class="related-rooms-grid">
+            {% for item in related %}
+            {% assign rel = item.doc %}
+            {% assign rel_avg = rel | review_avg %}
+            <a href="{{ rel.url }}" class="related-room-link">
+                <span class="related-room-title">{{ rel.title }}</span>
+                <span class="related-room-meta">
+                    {% if rel.online %}Online{% else %}{{ rel.location.city }}{% if item.distance_km and item.distance_km > 0 %} (ca. {{ item.distance_km }} km){% endif %}{% endif %} • ★ {{ rel_avg | round: 1 }}/5
+                </span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
     <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; text-align: center;">
         {% if page.online != true and page.location.city %}
-        <a href="/city/{{ city_slug }}/" class="btn-back">📍 Alle Escape Rooms in {{ page.location.city }}</a>
+        <a href="/city/{{ city_slug }}/" class="btn-back"><span aria-hidden="true">📍</span> Alle Escape Rooms in {{ page.location.city }}</a>
         {% endif %}
         <a href="/archiv/" class="btn-back">← Zum kompletten Fall-Archiv</a>
     </div>

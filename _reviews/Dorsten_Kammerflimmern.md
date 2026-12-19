@@ -34,4 +34,18 @@ ratings:
     text: "Der Gamemaster war als Live-Schauspieler in die Szenerie eingebunden, was wir hier eher als störend empfanden. Das ständige Auftauchen des Charakters in Kombination mit den schwierigen Lichtverhältnissen lenkte massiv von der eigentlichen Rätselarbeit ab. Zwar war die Nachbegleitung sehr freundlich, aber das Gesamtkonzept der Spielleitung während der Mission hat uns nicht zugesagt."
     
 summary: "Ein eher schwächerer Raum in einer beeindruckenden, echten Bergwerks-Kulisse. Er ist weniger für Rätsel-Liebhaber geeignet und richtet sich eher an Spieler, die eine düstere Atmosphäre und Interaktion mit Live-Charakteren unter erschwerten Sichtbedingungen suchen."
+facts:
+  players: "2–9 Personen"
+  duration: "75–90 Minuten"
+  difficulty: "Mittel"
+  age: "Ab 16 Jahren"
+  scare: "Grusel / Thriller (Live-Schauspieler)"
+  theme: "Bergwerk & Thriller"
+pros:
+  - "Authentische, rustikale Bergwerks-Kulisse mit Kauen-Thematik"
+  - "Solide und nachvollziehbare Grundstory"
+cons:
+  - "Fast nur Kettenschlösser in einem einzelnen Raum ohne Abwechslung"
+  - "Extreme Dunkelheit, Blitzlicht und technische Defekte frustrieren"
+  - "Ständiges Auftauchen des Live-Charakters lenkt vom Rätseln ab"
 ---

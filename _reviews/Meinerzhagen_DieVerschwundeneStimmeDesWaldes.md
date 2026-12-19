@@ -35,4 +35,19 @@ ratings:
     score: 4.0
     text: "Besonders positiv fiel auf, dass man nicht permanent auf ein Smartphone starren muss: Das Spiel kommt ohne ständige App- oder GPS-Pflicht aus und führt primär über ein liebevoll gestaltetes Heft und analoge Karten durch den Wald. Die telefonische Unterstützung bei eventuellen Hängern ist zuverlässig gewährleistet. Als besonders schönes Gimmick blieben die Feen-Tattoos in Erinnerung, die als kleine Belohnung für echten Stolz bei den Kindern sorgten."
 summary: "Ein rundum gelungenes, naturverbundenes Outdoor-Escape-Erlebnis im Sauerland, das sich ideal für Familien mit Kindern und kleine Gruppen eignet. Die idyllische Streckenführung entlang von Bächen und Waldwegen harmoniert perfekt mit der kindgerechten Erzählung. Trotz eines holprigen Einstiegs beim ersten Rätsel überzeugt das Abenteuer durch faire Aufgaben, physisch integrierte Stationen, den wohltuenden Verzicht auf Smartphone-Zwang sowie liebevolle Details wie das Feen-Tattoo."
+facts:
+  players: "Bis 6 Personen (Familien & Kleingruppen)"
+  duration: "ca. 2–4 Stunden"
+  distance: "ca. 5,7 km (85 Hm)"
+  difficulty: "Leicht (Einsteiger & Familien)"
+  age: "Ab ca. 6 Jahren"
+  scare: "Kein Horror / Kinderfreundlich"
+  theme: "Natur & Märchen (Outdoor)"
+pros:
+  - "Idyllische Wald- und Bachroute mit naturnah integrierten Stationen"
+  - "Liebevolles Begleitheft statt ständigem Smartphone-Zwang"
+  - "Kindgerechte Geschichte mit tollem AR-Finale und Feen-Tattoos"
+cons:
+  - "Starträtsel zur Routenwahl war nicht intuitiv nachvollziehbar"
+  - "Strecke ist nicht barrierefrei (ca. 85 Höhenmeter)"
 ---

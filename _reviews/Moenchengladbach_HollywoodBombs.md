@@ -36,4 +36,17 @@ ratings:
     text: "Wie bisher immer bei Timebreak Mönchengladbach wurden wir freundlich und gut begleitet. In diesem Fall war ein Eingreifen des Gamemasters nicht nötig, da wir den Raum auch ohne Hinweise in 32 Minuten durchgespielt haben. Da wir hier so schnell durch waren, wurde uns angeboten, direkt im Anschluss zum Sonderpreis einen weiteren Escaperoom durchzuspielen."
     
 summary: "Ein klassischer Escape Room, der ein wenig in die Tage gekommen ist. Zum Einstieg in die Escape Room Welt ist er aber gut geeignet."
+facts:
+  players: "2–7 Personen"
+  duration: "60 Minuten"
+  difficulty: "Mittel (einsteigerfreundlich)"
+  age: "Ab 12 Jahren"
+  scare: "Kein Horror"
+  theme: "Action & Filmset"
+pros:
+  - "Sehr freundliche Betreuung und kundenorientierter Service"
+  - "Solide, einsteigerfreundliche Rätsel ohne große Hänger"
+cons:
+  - "In die Jahre gekommene, eher karge Ausstattung in zwei Räumen"
+  - "Dünne Story und nur mittelmäßige Immersion"
 ---

@@ -36,4 +36,18 @@ ratings:
     score: 4.0
     text: "Unser Spielleiter war zwar noch relativ neu, hat seinen Job aber sehr gut gemacht. Er fand genau die richtige Balance bei der Dosierung der Tipps – nicht zu viel und nicht zu wenig, was perfekt zur Dynamik unserer Gruppe passte. Bei kleineren Unsicherheiten bezüglich der Technik wusste er sich souverän zu helfen."
 summary: "Ein moderner, schlossfreier Raum mit tollen Technik-Gimmicks und einer starken Atmosphäre. Dank des nicht-linearen Designs besonders für größere Gruppen empfehlenswert!"
+facts:
+  players: "2–8 Personen (empf. 4–6)"
+  duration: "66 Minuten"
+  difficulty: "Mittel bis fortgeschritten"
+  age: "Ab 12 Jahren (ab 10 mit Erw.)"
+  scare: "Kein Horror"
+  theme: "Abenteuer & Landhaus"
+pros:
+  - "Modernes, komplett schlossfreies Rätseldesign mit Magnettechnik"
+  - "Nicht-linearer Aufbau – ideal für paralleles Arbeiten im Team"
+  - "Starker Einstieg und gut dosierte Tipps durch die Spielleitung"
+cons:
+  - "Schlichte Kulisse und recht kühler Eingangsbereich"
+  - "Lichtfeedback teils nicht sofort einem Mechanismus zuzuordnen"
 ---

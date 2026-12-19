@@ -1,8 +1,9 @@
 ---
 layout: default
-title: "Wer wir sind: Das Escape Room Tester-Team \"Die Anrufbeantworter\""
-description: "Lerne das Tester-Team 'Die Anrufbeantworter' kennen. Wir testen und bewerten Escape Rooms in ganz Deutschland nach strengen Kriterien."
+title: "Unser Team: Die Anrufbeantworter"
+description: "Lerne das Tester-Team 'Die Anrufbeantworter' kennen: Sechs passionierte Spieler bewerten Escape Rooms unabhängig, ehrlich und spoilerfrei."
 permalink: /team/
+last_modified_at: 2026-10-17
 ---
 
 <div class="review-dossier">

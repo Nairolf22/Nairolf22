@@ -1,8 +1,9 @@
 ---
 layout: default
-title: "Die besten Escape Rooms Deutschlands: Hall of Fame & Rankings"
-description: "Die Hall of Fame der Escape Rooms: Entdecke die am besten bewerteten Spiele und unsere absoluten Favoriten aus allen Tests."
+title: "Hall of Fame: Beste Escape Rooms"
+description: "Die Hall of Fame der Escape Rooms: Entdecke die besten Spiele nach Gesamtwertung, Immersion, Story, Rätseldesign, Kulisse und Gamemaster."
 permalink: /hall-of-fame/
+last_modified_at: 2026-12-19
 ---
 
 <div class="review-dossier">
@@ -39,9 +40,9 @@ permalink: /hall-of-fame/
                 ">
                     <div style="font-size: 3rem; margin-bottom: 1rem; color: #FFD700; text-shadow: 1px 1px 0 #000;">⭐</div>
                     
-                    <h3 style="margin-top: 0; text-transform: uppercase; border-bottom: 2px solid #FFD700; padding-bottom: 10px; display: inline-block;">
+                    <h2 style="margin-top: 0; text-transform: uppercase; border-bottom: 2px solid #FFD700; padding-bottom: 10px; display: inline-block; font-size: 1.17rem;">
                         Die Besten der Besten
-                    </h3>
+                    </h2>
                     
                     <p style="font-size: 0.95rem; color: #555;">
                         Das Ranking nach Gesamtwertung. Hier findest du die Räume, bei denen das Gesamtpaket aus Story, Rätseln und Atmosphäre einfach perfekt gestimmt hat.
@@ -65,9 +66,9 @@ permalink: /hall-of-fame/
                 ">
                     <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--rust-primary);">🎭</div>
                     
-                    <h3 style="margin-top: 0; text-transform: uppercase; border-bottom: 2px solid var(--rust-primary); padding-bottom: 10px; display: inline-block;">
+                    <h2 style="margin-top: 0; text-transform: uppercase; border-bottom: 2px solid var(--rust-primary); padding-bottom: 10px; display: inline-block; font-size: 1.17rem;">
                         Atmosphäre & Immersion
-                    </h3>
+                    </h2>
                     
                     <p style="font-size: 0.95rem; color: #555;">
                         Die Räume, die dich vergessen lassen, dass es nur ein Spiel ist. Hier zählen dichte Stimmung, Sounddesign und das perfekte Eintauchen in die Welt.
@@ -91,9 +92,9 @@ permalink: /hall-of-fame/
                 ">
                     <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--rust-primary);">📖</div>
                     
-                    <h3 style="margin-top: 0; text-transform: uppercase; border-bottom: 2px solid var(--rust-primary); padding-bottom: 10px; display: inline-block;">
+                    <h2 style="margin-top: 0; text-transform: uppercase; border-bottom: 2px solid var(--rust-primary); padding-bottom: 10px; display: inline-block; font-size: 1.17rem;">
                         Story & Storytelling
-                    </h3>
+                    </h2>
                     
                     <p style="font-size: 0.95rem; color: #555;">
                         Der rote Faden. Hier ehren wir packende Geschichten, überraschende Wendungen und Missionen, in denen du wirklich die Hauptrolle spielst.
@@ -117,9 +118,9 @@ permalink: /hall-of-fame/
                 ">
                     <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--rust-primary);">🧩</div>
                     
-                    <h3 style="margin-top: 0; text-transform: uppercase; border-bottom: 2px solid var(--rust-primary); padding-bottom: 10px; display: inline-block;">
+                    <h2 style="margin-top: 0; text-transform: uppercase; border-bottom: 2px solid var(--rust-primary); padding-bottom: 10px; display: inline-block; font-size: 1.17rem;">
                         Rätseldesign & Logik
-                    </h3>
+                    </h2>
                     
                     <p style="font-size: 0.95rem; color: #555;">
                         Für die Denker und Tüftler. Hier prämieren wir den besten "Flow", innovative Mechaniken und Rätsel, die logisch perfekt zur Handlung passen.
@@ -143,9 +144,9 @@ permalink: /hall-of-fame/
                 ">
                     <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--rust-primary);">🏰</div>
                     
-                    <h3 style="margin-top: 0; text-transform: uppercase; border-bottom: 2px solid var(--rust-primary); padding-bottom: 10px; display: inline-block;">
+                    <h2 style="margin-top: 0; text-transform: uppercase; border-bottom: 2px solid var(--rust-primary); padding-bottom: 10px; display: inline-block; font-size: 1.17rem;">
                         Kulisse & Ausstattung
-                    </h3>
+                    </h2>
                     
                     <p style="font-size: 0.95rem; color: #555;">
                         Das Auge spielt mit. Hollywood-reife Sets, authentische Materialien und eine Ausstattung, die dich sofort in eine andere Realität versetzt.
@@ -169,9 +170,9 @@ permalink: /hall-of-fame/
                 ">
                     <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--rust-primary);">🗣️</div>
                     
-                    <h3 style="margin-top: 0; text-transform: uppercase; border-bottom: 2px solid var(--rust-primary); padding-bottom: 10px; display: inline-block;">
+                    <h2 style="margin-top: 0; text-transform: uppercase; border-bottom: 2px solid var(--rust-primary); padding-bottom: 10px; display: inline-block; font-size: 1.17rem;">
                         Gamemaster & Service
-                    </h3>
+                    </h2>
                     
                     <p style="font-size: 0.95rem; color: #555;">
                         Der Geist in der Maschine. Ausgezeichnetes Schauspiel, perfektes Timing bei Hinweisen und ein Service, der keine Wünsche offen lässt.

@@ -32,4 +32,11 @@ ratings:
     text: ""
     
 summary: ""
+facts:
+  players: "2–6 Personen"
+  duration: "ca. 60 Minuten"
+  difficulty: "Mittel"
+  age: "Jugendliche & Erwachsene"
+  scare: "Kein Horror"
+  theme: "Kunstraub / Heist"
 ---

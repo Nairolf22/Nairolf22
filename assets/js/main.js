@@ -1,8 +1,9 @@
 /**
- * GLOBALE VARIABLEN FÜR PAGINIERUNG
+ * GLOBALE VARIABLEN FÜR ARCHIV-FILTER & "MEHR ANZEIGEN"
  */
-let currentPage = 1;
-let itemsPerPage = 12; // Standardwert
+const ARCHIVE_BATCH_SIZE = 12;
+let visibleLimit = ARCHIVE_BATCH_SIZE;
+let showingAll = false;
 let activeCategory = 'all';
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -13,9 +14,33 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Sortier-Buttons per Event-Listener verbinden (Archiv & Karte)
+    document.querySelectorAll('.btn-sort[data-sort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            sortRooms(btn.dataset.sort, btn);
+        });
+    });
+
+    // "Mehr anzeigen" / "Alle anzeigen" Buttons im Archiv
+    const btnLoadMore = document.getElementById('btnLoadMore');
+    if (btnLoadMore) {
+        btnLoadMore.addEventListener('click', () => {
+            visibleLimit += ARCHIVE_BATCH_SIZE;
+            updateArchiveView();
+        });
+    }
+    const btnShowAll = document.getElementById('btnShowAll');
+    if (btnShowAll) {
+        btnShowAll.addEventListener('click', () => {
+            showingAll = true;
+            visibleLimit = Number.MAX_SAFE_INTEGER;
+            updateArchiveView();
+        });
+    }
+
     // Wenn wir auf der Archiv-Seite sind, initialisieren wir die Ansicht
-    if (document.getElementById('paginationControls')) {
-        updatePagination();
+    if (document.getElementById('archiveLoadMoreBar')) {
+        updateArchiveView();
     }
 
     // Mobiles Menü automatisch schließen bei Klick auf Link oder außerhalb
@@ -36,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 /**
- * Sortierfunktion für das Fall-Archiv
+ * Sortierfunktion für das Fall-Archiv und die Karte
  * type: 'name', 'provider' oder 'rating'
  */
 function sortRooms(type, btnEl) {
@@ -44,139 +69,101 @@ function sortRooms(type, btnEl) {
     if (!grid) return;
 
     // Aktiven Sortier-Button markieren
-    document.querySelectorAll('.btn-sort').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.btn-sort').forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
+    });
     if (btnEl) {
         btnEl.classList.add('active');
+        btnEl.setAttribute('aria-pressed', 'true');
     }
 
     const items = Array.from(grid.getElementsByClassName('room-card-link'));
 
-    // Sortieren
     items.sort((a, b) => {
-        let valA, valB;
-
         if (type === 'rating') {
-            valA = parseFloat(a.dataset.rating);
-            valB = parseFloat(b.dataset.rating);
-            return valB - valA; // Absteigend
+            return parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
         } else if (type === 'name') {
-            valA = a.dataset.title;
-            valB = b.dataset.title;
-            return valA.localeCompare(valB);
+            return (a.dataset.title || '').localeCompare(b.dataset.title || '', 'de');
         } else if (type === 'provider') {
-            valA = a.dataset.provider;
-            valB = b.dataset.provider;
-            return valA.localeCompare(valB);
+            return (a.dataset.provider || '').localeCompare(b.dataset.provider || '', 'de');
         }
+        return 0;
     });
 
-    // Neu ins DOM einfügen (dadurch ändert sich die Reihenfolge)
     items.forEach(item => grid.appendChild(item));
 
-    // WICHTIG: Nach dem Sortieren springen wir auf Seite 1 und aktualisieren die Ansicht
-    if (document.getElementById('paginationControls')) {
-        currentPage = 1;
-        updatePagination();
+    if (document.getElementById('archiveLoadMoreBar')) {
+        if (!showingAll) {
+            visibleLimit = ARCHIVE_BATCH_SIZE;
+        }
+        updateArchiveView();
     }
 }
 
 /**
- * Ändert die Anzahl der Elemente pro Seite
+ * Aktualisiert die sichtbaren Karten im Archiv (Kategorie + optionales "Mehr anzeigen")
  */
-function changeItemsPerPage(value) {
-    itemsPerPage = value === 'all' ? 9999 : parseInt(value);
-    currentPage = 1; // Reset auf Seite 1
-    updatePagination();
-}
-
-/**
- * Wechselt die Seite
- */
-function goToPage(page) {
-    currentPage = page;
-    updatePagination();
-    // Nach oben scrollen
-    document.getElementById('archive-top').scrollIntoView({ behavior: 'smooth' });
-}
-
-/**
- * Hauptlogik: Zeigt nur die Items der aktuellen Seite an
- */
-function updatePagination() {
+function updateArchiveView() {
     const grid = document.getElementById('roomGrid');
     if (!grid) return;
     const items = Array.from(grid.getElementsByClassName('room-card-link'));
-    const controls = document.getElementById('paginationControls');
-    if (!controls) return;
-    
-    // 1. Filtere Items nach aktiver Kategorie
+
     const filteredItems = items.filter(item => {
         if (activeCategory === 'all') return true;
         const category = item.dataset.category || (item.dataset.online === 'true' ? 'online' : (item.dataset.outdoor === 'true' ? 'outdoor' : 'indoor'));
         return category === activeCategory;
     });
 
-    // Leerzustand ein- oder ausblenden
     const emptyState = document.getElementById('archiveEmptyState');
     if (emptyState) {
         emptyState.hidden = filteredItems.length > 0;
     }
 
-    // Blende alle nicht passenden aus
     items.forEach(item => {
         if (!filteredItems.includes(item)) {
             item.style.display = 'none';
         }
     });
 
-    // 2. Zeige nur die Items der aktuellen Seite an
-    const start = (currentPage - 1) * itemsPerPage;
-    const end = start + itemsPerPage;
-
+    const shownCount = Math.min(filteredItems.length, visibleLimit);
     filteredItems.forEach((item, index) => {
-        if (index >= start && index < end) {
-            item.style.display = 'block'; // Anzeigen
-        } else {
-            item.style.display = 'none';  // Verstecken
-        }
+        item.style.display = index < visibleLimit ? 'block' : 'none';
     });
 
-    // 3. Buttons generieren
-    const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
-    let buttonsHtml = '';
-
-    if (totalPages > 1) {
-        // Zurück Button
-        if (currentPage > 1) {
-            buttonsHtml += `<button onclick="goToPage(${currentPage - 1})" class="btn-page">&laquo;</button>`;
-        }
-
-        // Nummerierte Buttons
-        for (let i = 1; i <= totalPages; i++) {
-            if (i === currentPage) {
-                buttonsHtml += `<button class="btn-page active" disabled>${i}</button>`;
-            } else {
-                buttonsHtml += `<button onclick="goToPage(${i})" class="btn-page">${i}</button>`;
-            }
-        }
-
-        // Vorwärts Button
-        if (currentPage < totalPages) {
-            buttonsHtml += `<button onclick="goToPage(${currentPage + 1})" class="btn-page">&raquo;</button>`;
-        }
+    const statusBar = document.getElementById('archiveCountStatus');
+    if (statusBar) {
+        statusBar.textContent = filteredItems.length === 0
+            ? '0 Akten in dieser Kategorie'
+            : `Zeige ${shownCount} von ${filteredItems.length} Akten`;
     }
 
-    controls.innerHTML = buttonsHtml;
+    const loadMoreBar = document.getElementById('archiveLoadMoreBar');
+    const btnLoadMore = document.getElementById('btnLoadMore');
+    if (loadMoreBar) {
+        const remaining = filteredItems.length - shownCount;
+        if (remaining > 0) {
+            loadMoreBar.hidden = false;
+            if (btnLoadMore) {
+                const nextBatch = Math.min(ARCHIVE_BATCH_SIZE, remaining);
+                btnLoadMore.textContent = `Weitere Akten anzeigen (+${nextBatch} von ${remaining})`;
+            }
+        } else {
+            loadMoreBar.hidden = true;
+        }
+    }
 }
+
+const updatePagination = updateArchiveView;
 
 /**
  * Filtert das Aktenarchiv nach Kategorie (Indoor, Outdoor, Online, Alle)
  */
 function filterCategory(type) {
     activeCategory = type;
-    currentPage = 1; // Reset auf erste Seite
+    showingAll = false;
+    visibleLimit = ARCHIVE_BATCH_SIZE;
 
-    // Aktualisiere die Buttons in der Filterleiste inkl. aria-pressed
     const buttons = document.getElementsByClassName('btn-filter');
     Array.from(buttons).forEach(btn => {
         btn.classList.remove('active');
@@ -189,7 +176,7 @@ function filterCategory(type) {
         activeBtn.setAttribute('aria-pressed', 'true');
     }
 
-    updatePagination();
+    updateArchiveView();
 }
 
 /**

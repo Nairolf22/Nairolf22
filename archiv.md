@@ -1,8 +1,9 @@
 ---
 layout: default
-title: "Alle Escape Room Tests im Überblick: Das große Archiv & Verzeichnis"
-description: "Das große Escape Room Archiv: Alle unsere ausführlichen Tests und Bewertungen zu Escape Rooms in Deutschland auf einen Blick."
+title: "Alle Escape Room Tests im Überblick"
+description: "Das große Escape Room Archiv: Alle unabhängigen Tests, Wertungen und Erfahrungsberichte zu Indoor, Outdoor & Online Escape Games auf einen Blick."
 permalink: /archiv/
+last_modified_at: 2026-12-19
 ---
 
 <style>
@@ -45,7 +46,7 @@ permalink: /archiv/
     }
 
     .sort-label {
-        color: #999;
+        color: #bdbdbd;
         margin-right: 4px;
         text-transform: uppercase;
         font-size: 0.8rem;
@@ -71,9 +72,6 @@ permalink: /archiv/
             padding: 0.45rem 0.5rem;
             font-size: 0.8rem;
         }
-        .sort-group .select-filter {
-            flex: 1 1 auto;
-        }
     }
 </style>
 
@@ -89,19 +87,9 @@ permalink: /archiv/
         <div class="sort-controls">
             <div class="sort-group">
                 <span class="sort-label">Sortieren:</span>
-                <button class="btn-sort" onclick="sortRooms('name', this)">Name</button>
-                <button class="btn-sort" onclick="sortRooms('provider', this)">Anbieter</button>
-                <button class="btn-sort" onclick="sortRooms('rating', this)">Bewertung</button>
-            </div>
-            
-            <div class="sort-group">
-                <span class="sort-label">Anzeigen:</span>
-                <select class="select-filter" onchange="changeItemsPerPage(this.value)">
-                    <option value="6">6 Akten</option>
-                    <option value="12" selected>12 Akten</option>
-                    <option value="24">24 Akten</option>
-                    <option value="all">Alle</option>
-                </select>
+                <button type="button" class="btn-sort" data-sort="name" aria-pressed="false">Name</button>
+                <button type="button" class="btn-sort" data-sort="provider" aria-pressed="false">Anbieter</button>
+                <button type="button" class="btn-sort" data-sort="rating" aria-pressed="false">Bewertung</button>
             </div>
         </div>
     </div>
@@ -113,12 +101,14 @@ permalink: /archiv/
         <button type="button" class="btn-filter" id="filter-online" data-category="online" aria-pressed="false">Online Escape</button>
     </search>
 
+    <p id="archiveCountStatus" class="archive-status-bar" aria-live="polite"></p>
+
+    <h2 class="visually-hidden">Alle getesteten Escape-Akten</h2>
+
     <div class="card-grid" id="roomGrid">
         {% for review in site.reviews %}
         
-        {% assign r = review.ratings %}
-        {% assign sum = r.atmosphere.score | plus: r.story.score | plus: r.puzzles.score | plus: r.scenery.score | plus: r.gamemaster.score %}
-        {% assign calculated_avg = sum | divided_by: 5.0 %}
+        {% assign calculated_avg = review | review_avg %}
         {% if review.online %}
             {% assign review_category = "online" %}
         {% elsif review.outdoor %}
@@ -178,7 +168,7 @@ permalink: /archiv/
 
                     {% if review.badge %}
                         <div class="card-badge-image-container">
-                            <img src="/assets/images/{{ review.badge }}.png" class="card-badge-img" alt="Auszeichnung: {{ review.badge }}">
+                            <img src="/assets/images/{{ review.badge }}.webp" class="card-badge-img" alt="Auszeichnung: {{ review.badge }}" width="68" height="68" loading="lazy">
                         </div>
                     {% endif %}
                 </div>
@@ -207,15 +197,15 @@ permalink: /archiv/
                     </p>
                     
                     {% if review.closed %}
-                        <div style="margin: 10px 0; color: #d32f2f; font-size: 0.9rem; font-family: 'Courier New'; font-weight: bold;">
+                        <div style="margin: 10px 0; color: #e57373; font-size: 0.9rem; font-family: 'Courier New'; font-weight: bold;">
                             [NICHT MEHR BUCHBAR]
                         </div>
                     {% elsif review.planned %}
-                        <div style="margin: 10px 0; color: #1E88E5; font-size: 0.9rem; font-family: 'Courier New'; font-weight: bold;">
+                        <div style="margin: 10px 0; color: #64b5f6; font-size: 0.9rem; font-family: 'Courier New'; font-weight: bold;">
                             [Termin: {{ review.visit_date | date: "%d.%m.%Y" }}]
                         </div>
                     {% elsif review.pending %}
-                        <div style="margin: 10px 0; color: #888; font-size: 0.9rem; font-family: 'Courier New';">
+                        <div style="margin: 10px 0; color: #aaa; font-size: 0.9rem; font-family: 'Courier New';">
                             [Daten werden noch ausgewertet...]
                         </div>
                     {% endif %}
@@ -236,17 +226,31 @@ permalink: /archiv/
         <p class="archive-empty-state-text">Für diese Kategorie wurden bisher noch keine Testberichte archiviert. Schau bald wieder vorbei!</p>
     </div>
 
-    <div id="paginationControls" class="pagination-container"></div>
+    <div id="archiveLoadMoreBar" class="archive-load-more-bar" hidden>
+        <button type="button" id="btnLoadMore" class="btn-load-more">Weitere Akten anzeigen</button>
+        <button type="button" id="btnShowAll" class="btn-load-more secondary">Alle anzeigen</button>
+    </div>
 
-    {% assign archive_cities = site.pages | where_exp: "item", "item.city" | sort: "city" %}
-    {% if archive_cities.size > 0 %}
     <div style="margin-top: 3rem; padding: 1.25rem; background: #181818; border: 1px solid #333; border-radius: 6px; text-align: center;">
         <h2 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--concrete); margin: 0 0 0.85rem 0;">
-            📍 Escape Rooms nach Stadt durchsuchen:
+            Kategorien &amp; Regionale Übersichten:
+        </h2>
+        <div class="home-region-pills" style="margin-top: 0;">
+            <a href="/escape-rooms-nrw/" class="region-pill pill-accent">Escape Rooms NRW</a>
+            <a href="/outdoor-escape-games/" class="region-pill pill-outdoor">Outdoor Games</a>
+            <a href="/online-escape-rooms/" class="region-pill pill-online">Online Escapes</a>
+        </div>
+    </div>
+
+    {% assign archive_cities = site.pages | where_exp: "item", "item.city" | where_exp: "item", "item.noindex != true" | sort: "city" %}
+    {% if archive_cities.size > 0 %}
+    <div style="margin-top: 1.5rem; padding: 1.25rem; background: #181818; border: 1px solid #333; border-radius: 6px; text-align: center;">
+        <h2 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--concrete); margin: 0 0 0.85rem 0;">
+            <span aria-hidden="true">📍</span> Escape Rooms nach Stadt durchsuchen:
         </h2>
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem;">
             {% for cpage in archive_cities %}
-            <a href="{{ cpage.url }}" style="background: #242424; border: 1px solid #3f3f3f; color: var(--rust-light); padding: 0.35rem 0.75rem; border-radius: 4px; font-size: 0.82rem; font-weight: bold;">
+            <a href="{{ cpage.url }}" style="background: #242424; border: 1px solid #3f3f3f; color: #ffb74d; padding: 0.35rem 0.75rem; border-radius: 4px; font-size: 0.82rem; font-weight: bold;">
                 {{ cpage.city }}
             </a>
             {% endfor %}

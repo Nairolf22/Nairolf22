@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Sondereinheit für Escape Room Analysen & Tests"
+title: "Escape Room Tests & Bewertungen"
 ---
 
 <style>
@@ -8,7 +8,7 @@ title: "Sondereinheit für Escape Room Analysen & Tests"
     .mission-briefing {
         text-align: center;
         max-width: 820px;
-        margin: 1rem auto 3rem;
+        margin: 1rem auto 2.5rem;
         font-family: 'Courier New', monospace;
     }
 
@@ -22,29 +22,21 @@ title: "Sondereinheit für Escape Room Analysen & Tests"
         font-weight: bold;
     }
 
-    .mission-briefing h3 {
-        font-size: 0.9rem;
-        color: #888;
-        margin-bottom: 1rem;
-        font-weight: bold;
-        letter-spacing: 1px;
-    }
-
     .seo-text {
         font-size: clamp(0.98rem, 2vw, 1.1rem);
-        line-height: 1.6;
+        line-height: 1.65;
         color: #ddd;
     }
 
     .seo-text a {
-        color: var(--rust-light, #D75A08);
+        color: #ffb74d;
         text-decoration: underline;
         text-underline-offset: 3px;
         transition: color 0.2s;
     }
 
     .seo-text a:hover {
-        color: #ffcc00;
+        color: #ffe082;
     }
 
     /* --- Latest Case Styles --- */
@@ -186,7 +178,6 @@ title: "Sondereinheit für Escape Room Analysen & Tests"
         font-size: 0.9rem;
     }
 
-    /* --- Tablet & Mobile Responsive --- */
     @media (max-width: 820px) {
         .hero-card {
             grid-template-columns: 1fr;
@@ -203,22 +194,48 @@ title: "Sondereinheit für Escape Room Analysen & Tests"
     }
 </style>
 
+{% assign finished_reviews = site.reviews | where_exp: "item", "item.pending != true" | where_exp: "item", "item.planned != true" %}
+{% assign planned_rooms = site.reviews | where_exp: "item", "item.planned == true" %}
+{% assign next_planned = planned_rooms | sort: 'visit_date' | first %}
+{% assign latest_review = finished_reviews | sort: 'visit_date' | reverse | first %}
+{% assign top_three = finished_reviews | sort_by_rating %}
+{% assign indexed_cities = site.pages | where_exp: "item", "item.city" | where_exp: "item", "item.noindex != true" %}
+
+{% assign total_score_sum = 0.0 %}
+{% for rev in finished_reviews %}
+  {% assign r_avg = rev | review_avg %}
+  {% assign total_score_sum = total_score_sum | plus: r_avg %}
+{% endfor %}
+{% assign archive_mean = total_score_sum | divided_by: finished_reviews.size | round: 1 %}
+
 <section class="mission-briefing">
-    <h1>Einsatz-Briefing: Escape Room Analysen & Tests</h1>
+    <h1>Einsatz-Briefing: Escape Room Analysen &amp; Tests</h1>
     <div class="seo-text">
         <p>
-            Willkommen in der Zentrale. Wir analysieren <a href="/karte/"><strong>Escape Rooms</strong></a> in ganz
-            Deutschland.
-            Unsere <a href="/archiv/"><strong>Akten</strong></a> enthalten detaillierte Berichte zu Atmosphäre, Rätseln
-            und Story.
-            Egal ob Anfänger oder Profi-Ermittler – hier findest du deinen nächsten Einsatzort.
+            Willkommen bei <strong>The Escape Archive</strong> – dem unabhängigen Review-Archiv vom Tester-Team <strong>Die Anrufbeantworter</strong>.
+            Wir testen <a href="/archiv/"><strong>Escape Rooms</strong></a>, <a href="/outdoor-escape-games/"><strong>Outdoor Games</strong></a> und <a href="/online-escape-rooms/"><strong>Online Escapes</strong></a> in ganz Deutschland sowie im angrenzenden Ausland – ehrlich, spoilerfrei und nach unserem transparenten <a href="/bewertungssystem/"><strong>5-Kategorien-Bewertungssystem</strong></a>.
         </p>
     </div>
 </section>
 
-{% comment %} Nächster geplanter Raum {% endcomment %}
-{% assign planned_rooms = site.reviews | where_exp: "item", "item.planned == true" %}
-{% assign next_planned = planned_rooms | sort: 'visit_date' | first %}
+<div class="home-stats-bar" aria-label="Archiv-Kennzahlen">
+    <div class="home-stat-item">
+        <span class="home-stat-value">{{ finished_reviews.size }}</span>
+        <span class="home-stat-label">Getestete Spiele</span>
+    </div>
+    <div class="home-stat-item">
+        <span class="home-stat-value">{{ indexed_cities.size }}</span>
+        <span class="home-stat-label">Getestete Städte</span>
+    </div>
+    <div class="home-stat-item">
+        <span class="home-stat-value">★ {{ archive_mean }}</span>
+        <span class="home-stat-label">Ø Bewertung / 5</span>
+    </div>
+    <div class="home-stat-item">
+        <span class="home-stat-value">3</span>
+        <span class="home-stat-label">Kategorien</span>
+    </div>
+</div>
 
 {% if next_planned %}
 <section class="latest-case-section">
@@ -235,12 +252,11 @@ title: "Sondereinheit für Escape Room Analysen & Tests"
                 {% assign hero_img = "ui/no-signal.jpg" %}
                 {% endif %}
 
-                <img src="/assets/images/{{ hero_img }}" alt="Titelbild {{ next_planned.title }}" class="hero-image">
+                <img src="/assets/images/{{ hero_img }}" alt="Titelbild {{ next_planned.title }}" class="hero-image" width="600" height="400" fetchpriority="high">
 
                 {% if next_planned.visit_date %}
-                <div
-                    style="position: absolute; bottom: 10px; right: 10px; background: #000; color: #fff; padding: 5px 10px; font-weight: bold;">
-                    📅 {{ next_planned.visit_date | date: "%d.%m.%Y" }}
+                <div style="position: absolute; bottom: 10px; right: 10px; background: #000; color: #fff; padding: 5px 10px; font-weight: bold;">
+                    <span aria-hidden="true">📅</span> {{ next_planned.visit_date | date: "%d.%m.%Y" }}
                 </div>
                 {% endif %}
             </div>
@@ -258,14 +274,14 @@ title: "Sondereinheit für Escape Room Analysen & Tests"
                         <span class="free-test-tag tag-compact">Kostenlos getestet</span>
                     {% endif %}
                 </div>
-                <h2 style="margin-top: 0; color: #fff;">{{ next_planned.title }}</h2>
-                <p style="font-family: 'Courier New'; color: #888; margin-bottom: 1rem;">
+                <h2>{{ next_planned.title }}</h2>
+                <p style="font-family: 'Courier New'; color: #b0b0b0; margin-bottom: 1rem;">
                     {{ next_planned.provider }} | {% if next_planned.online %}Online{% else %}{{ next_planned.location.city }}{% endif %}
                 </p>
 
-                <p style="color: #ccc;">{{ next_planned.summary | truncate: 300 }}</p>
+                <p style="color: #ddd;">{{ next_planned.summary | truncate: 300 }}</p>
 
-                <span style="margin-top: auto; text-decoration: underline; color: var(--rust-light, #e57373);">
+                <span style="margin-top: auto; text-decoration: underline; color: #ffb74d;">
                     Zum Vorab-Dossier &rarr;
                 </span>
             </div>
@@ -274,18 +290,8 @@ title: "Sondereinheit für Escape Room Analysen & Tests"
 </section>
 {% endif %}
 
-{% comment %} 1. Erst alle Reviews filtern, die NICHT pending oder planned sind {% endcomment %}
-{% assign finished_reviews = site.reviews | where_exp: "item", "item.pending != true" | where_exp: "item", "item.planned
-!= true" %}
-
-{% comment %} 2. Dann nach visit_date sortieren und den neuesten nehmen {% endcomment %}
-{% assign latest_review = finished_reviews | sort: 'visit_date' | reverse | first %}
-
 {% if latest_review %}
-{% assign r = latest_review.ratings %}
-{% assign sum = r.atmosphere.score | plus: r.story.score | plus: r.puzzles.score | plus: r.scenery.score | plus:
-r.gamemaster.score %}
-{% assign calculated_avg = sum | divided_by: 5.0 %}
+{% assign calculated_avg = latest_review | review_avg %}
 
 <section class="latest-case-section">
     <div class="latest-badge">+++ Aktuelle Ermittlung - Neueste Rezension +++</div>
@@ -301,10 +307,9 @@ r.gamemaster.score %}
                 {% assign hero_img = "ui/no-signal.jpg" %}
                 {% endif %}
 
-                <img src="/assets/images/{{ hero_img }}" alt="Titelbild {{ latest_review.title }}" class="hero-image">
+                <img src="/assets/images/{{ hero_img }}" alt="Titelbild {{ latest_review.title }}" class="hero-image" width="600" height="400" {% unless next_planned %}fetchpriority="high"{% else %}loading="lazy"{% endunless %}>
 
-                <div
-                    style="position: absolute; bottom: 10px; right: 10px; background: #000; color: #fff; padding: 5px 10px; font-weight: bold;">
+                <div style="position: absolute; bottom: 10px; right: 10px; background: #000; color: #fff; padding: 5px 10px; font-weight: bold;">
                     ★ {{ calculated_avg | round: 1 }}
                 </div>
             </div>
@@ -322,14 +327,14 @@ r.gamemaster.score %}
                         <span class="free-test-tag tag-compact">Kostenlos getestet</span>
                     {% endif %}
                 </div>
-                <h2 style="margin-top: 0; color: #fff;">{{ latest_review.title }}</h2>
-                <p style="font-family: 'Courier New'; color: #888; margin-bottom: 1rem;">
+                <h2>{{ latest_review.title }}</h2>
+                <p style="font-family: 'Courier New'; color: #b0b0b0; margin-bottom: 1rem;">
                     {{ latest_review.provider }} | {% if latest_review.online %}Online{% else %}{{ latest_review.location.city }}{% endif %}
                 </p>
 
-                <p style="color: #ccc;">{{ latest_review.summary | truncate: 300 }}</p>
+                <p style="color: #ddd;">{{ latest_review.summary | truncate: 300 }}</p>
 
-                <span style="margin-top: auto; text-decoration: underline; color: var(--rust-light, #e57373);">
+                <span style="margin-top: auto; text-decoration: underline; color: #ffb74d;">
                     Zur Fallakte &rarr;
                 </span>
             </div>
@@ -338,10 +343,58 @@ r.gamemaster.score %}
 </section>
 {% endif %}
 
-<hr style="border: 0; border-top: 1px solid #333; margin: 3rem 0;">
+<section class="home-section" aria-labelledby="top3-heading">
+    <div class="home-section-header">
+        <h2 id="top3-heading" class="home-section-heading">Unsere Top 3 Empfehlungen</h2>
+        <a href="/hall-of-fame/" class="home-section-link">Komplette Hall of Fame &rarr;</a>
+    </div>
 
-<section class="nav-split">
+    <div class="card-grid">
+        {% for room in top_three limit: 3 %}
+        {% assign t_avg = room | review_avg %}
+        <a href="{{ room.url }}" class="room-card-link">
+            <article class="room-card {% if room.online %}online-card{% elsif room.outdoor %}outdoor-card{% endif %}">
+                <div class="card-image-wrapper">
+                    {% if room.thumbnail %}
+                        {% assign t_img = room.thumbnail %}
+                    {% elsif room.images.size > 0 %}
+                        {% assign t_img = room.images[0] %}
+                    {% else %}
+                        {% assign t_img = "ui/no-signal.jpg" %}
+                    {% endif %}
+                    <img src="/assets/images/{{ t_img }}" alt="{{ room.title }} ({{ room.provider }}, {% if room.online %}Online{% else %}{{ room.location.city }}{% endif %})" loading="lazy" width="400" height="200" style="object-fit: cover;">
+                    <div class="rating-badge">★ {{ t_avg | round: 1 }}</div>
+                    {% if room.badge %}
+                    <div class="card-badge-image-container">
+                        <img src="/assets/images/{{ room.badge }}.webp" class="card-badge-img" alt="Auszeichnung: {{ room.badge }}" width="68" height="68" loading="lazy">
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="card-content">
+                    <div class="card-tags">
+                        {% if room.online %}
+                            <span class="room-type-tag type-online tag-compact">Online Escape</span>
+                        {% elsif room.outdoor %}
+                            <span class="room-type-tag type-outdoor tag-compact">Outdoor Game</span>
+                        {% else %}
+                            <span class="room-type-tag type-indoor tag-compact">Indoor Escape Room</span>
+                        {% endif %}
+                        {% if room.free_test %}
+                            <span class="free-test-tag tag-compact">Kostenlos getestet</span>
+                        {% endif %}
+                    </div>
+                    <h3>{{ room.title }}</h3>
+                    <p class="card-meta">{{ room.provider }} | {% if room.online %}Online{% else %}{{ room.location.city }}{% endif %}</p>
+                    <div class="stars small" style="--score: {{ t_avg }};">★★★★★</div>
+                    <p class="card-summary">{{ room.summary | truncate: 100, "..." }}</p>
+                </div>
+            </article>
+        </a>
+        {% endfor %}
+    </div>
+</section>
 
+<section class="nav-split" aria-label="Hauptbereiche">
     <a href="/hall-of-fame/" class="nav-box"
         style="background-image: url('/assets/images/ui/trophy-room.webp'); background-color: #111;">
         <div class="nav-text">
@@ -365,28 +418,41 @@ r.gamemaster.score %}
             <span class="nav-subtitle">Alle Berichte (Liste)</span>
         </div>
     </a>
+</section>
 
+<section class="home-section" aria-labelledby="regions-heading" style="text-align: center;">
+    <h2 id="regions-heading" class="home-section-heading" style="display: inline-block; border-left: none; padding-left: 0; border-bottom: 2px solid var(--rust-primary); padding-bottom: 0.4rem;">
+        Beliebte Regionen &amp; Kategorien
+    </h2>
+    <div class="home-region-pills">
+        <a href="/escape-rooms-nrw/" class="region-pill pill-accent">Escape Rooms NRW &amp; Ruhrgebiet</a>
+        <a href="/city/dorsten/" class="region-pill">Dorsten</a>
+        <a href="/city/moenchengladbach/" class="region-pill">Mönchengladbach</a>
+        <a href="/city/koeln/" class="region-pill">Köln</a>
+        <a href="/city/krefeld/" class="region-pill">Krefeld</a>
+        <a href="/city/dortmund/" class="region-pill">Dortmund</a>
+        <a href="/city/bochum/" class="region-pill">Bochum</a>
+        <a href="/city/duesseldorf/" class="region-pill">Düsseldorf</a>
+        <a href="/outdoor-escape-games/" class="region-pill pill-outdoor">Outdoor Games</a>
+        <a href="/online-escape-rooms/" class="region-pill pill-online">Online Escapes</a>
+        <a href="/city/" class="region-pill">Alle Städte &rarr;</a>
+    </div>
 </section>
 
 <hr style="border: 0; border-top: 1px solid #333; margin: 3rem 0;">
 
-<section class="mission-briefing" style="margin-bottom: 0;">
-    <h3>// INTERNE RESSOURCEN & HINTERGRÜNDE</h3>
+<section class="mission-briefing" style="margin-bottom: 0;" aria-labelledby="guides-heading">
+    <p class="briefing-kicker">// INTERNE RESSOURCEN &amp; HINTERGRÜNDE</p>
+    <h2 id="guides-heading" style="margin: 0 0 1rem 0; color: #f0f0f0; font-size: 1.35rem; text-transform: uppercase;">
+        Ratgeber, Team &amp; Testmethodik
+    </h2>
 
     <div class="seo-text">
         <p>
-            Bevor du dich in die nächste Ermittlung stürzt: Möchtest du wissen, wer eigentlich hinter diesen Berichten
-            steckt?
-            In der <a href="/team/">Personalakte</a> stellen wir das Team "Die Anrufbeantworter" genauer vor.
+            Jeder Testbericht im Escape Archive basiert auf fünf gleichgewichteten Kriterien: Atmosphäre, Story, Rätseldesign, Kulisse bzw. Routenführung sowie Gamemaster-Service. Wie sich jede Note zusammensetzt und warum wir kostenlose Tests klar kennzeichnen, liest du in unserem <a href="/bewertungssystem/"><strong>Bewertungssystem</strong></a>. In der <a href="/team/"><strong>Personalakte</strong></a> stellen wir dir das sechsköpfige Tester-Team „Die Anrufbeantworter“ vor.
         </p>
-        <br>
         <p>
-            Falls du ganz neu im Dienst bist, empfehlen wir dir zunächst das Briefing <a
-                href="/was-ist-ein-escape-room/">Was ist eigentlich ein Escape Room?</a>, um die Unterschiede zwischen
-            den Generationen zu verstehen.
-            Erfahrenen Agenten, die ihre Erfolgsquote maximieren wollen, öffnen wir unser <a
-                href="/philosophie/">privates Feldbuch</a>: Hier verraten wir unsere Philosophie, Taktiken & Tipps für
-            erfolgreiche Fluchtversuche.
+            Falls du neu im Hobby bist, erklärt dir unser Einsteiger-Guide <a href="/was-ist-ein-escape-room/"><strong>Was ist ein Escape Room?</strong></a> den Ablauf, die Sicherheitsregeln und die Unterschiede zwischen Gen 1.0, 2.0 und 3.0. Wer gezielt typische Aufgaben und Mechanismen kennenlernen möchte, findet kompakte Übersichten zu <a href="/arten-von-raetseln/"><strong>Rätsel-Arten</strong></a>, gängigen <a href="/schloss-typen/"><strong>Schloss-Typen</strong></a> und unserer erprobten <a href="/philosophie/"><strong>Team-Taktik</strong></a> – oder probiert direkt die 7 kostenlosen Spiele im <a href="/raetsel/"><strong>Trainings-Center</strong></a> aus.
         </p>
     </div>
 </section>

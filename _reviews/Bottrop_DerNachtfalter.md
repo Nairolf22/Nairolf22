@@ -34,4 +34,11 @@ ratings:
     text: ""
     
 summary: ""
+facts:
+  players: "2–8 Personen"
+  duration: "ca. 60 Minuten"
+  difficulty: "Leicht bis mittel (2/5)"
+  age: "Ab 12 Jahren"
+  scare: "Kein Horror"
+  theme: "Krimi & Historisch"
 ---

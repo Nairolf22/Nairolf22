@@ -1,8 +1,9 @@
 ---
 layout: default
-title: Die Top 5 der Story
-description: "Die packendsten Geschichten: Unsere Top 5 Escape Rooms mit fesselnder Storyline und perfekter Erzählweise."
+title: "Top 5 Escape Rooms: Beste Story"
+description: "Die packendsten Geschichten im Escape Room: Unsere Top 5 Testsieger mit starkem rotem Faden, überraschenden Wendungen und lebendigem Storytelling."
 permalink: /hall-of-fame/top-story/
+last_modified_at: 2026-12-19
 ---
 
 {% assign ranked_rooms = "" %}

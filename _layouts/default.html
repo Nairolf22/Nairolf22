@@ -10,71 +10,103 @@
     {% assign r = page.ratings %}
     {% assign sum = r.atmosphere.score | plus: r.story.score | plus: r.puzzles.score | plus: r.scenery.score | plus: r.gamemaster.score %}
     {% assign calculated_avg = sum | divided_by: 5.0 %}
+    {% assign score_str = calculated_avg | round: 1 %}
   {% endif %}
 
   {% if page.layout == 'member' %}
     {% assign current_member = site.data.members | where: "name", page.member_name | first %}
   {% endif %}
 
+  {% if page.layout == 'review' and page.online != true and page.location.city %}
+    {% assign city_slug = page.location.city | downcase | replace: 'ä', 'ae' | replace: 'ö', 'oe' | replace: 'ü', 'ue' | replace: 'ß', 'ss' | slugify %}
+    {% assign matching_city_page = site.pages | where: "city", page.location.city | first %}
+    {% assign show_city_crumb = false %}
+    {% if matching_city_page and matching_city_page.noindex != true %}
+      {% assign show_city_crumb = true %}
+    {% endif %}
+  {% endif %}
+
   {% capture review_place %}{% if page.online %}Online{% else %}{{ page.location.city }}{% endif %}{% endcapture %}
   {% capture seo_title %}
     {% if page.layout == 'review' %}
+      {% assign p_title = page.title %}
+      {% assign p_place = review_place | strip %}
       {% if page.planned %}
-        {{ page.title }} ({{ page.provider }}{% if review_place != "" %}, {{ review_place }}{% endif %}) – Geplanter Einsatz | The Escape Archive
+        {% assign cand_planned = p_title | append: " (" | append: p_place | append: ") – Geplanter Test" %}
+        {% if cand_planned.size <= 62 %}{{ cand_planned }}{% else %}{{ p_title }} – Geplanter Test{% endif %}
+      {% elsif page.pending %}
+        {% assign cand_pending = p_title | append: " (" | append: p_place | append: ") – Test in Arbeit" %}
+        {% if cand_pending.size <= 62 %}{{ cand_pending }}{% else %}{{ p_title }} – Test in Arbeit{% endif %}
       {% elsif page.online %}
-        {{ page.title }} ({{ page.provider }}) – Online Escape Test & Erfahrung
+        {% if p_title.size <= 30 %}{{ p_title }}: ★ {{ score_str }}/5 Online Escape Test{% else %}{{ p_title }} – Online Escape Test{% endif %}
       {% elsif page.outdoor %}
-        {{ page.title }} ({{ page.provider }}, {{ page.location.city }}) – Outdoor Escape Test & Erfahrung
+        {% assign cand_out_full = p_title | append: " (" | append: p_place | append: "): ★ " | append: score_str | append: "/5 Outdoor Test" %}
+        {% assign cand_out_mid = p_title | append: " (" | append: p_place | append: ") – Test" %}
+        {% if cand_out_full.size <= 62 %}{{ cand_out_full }}{% elsif cand_out_mid.size <= 62 %}{{ cand_out_mid }}{% else %}{{ p_title }} – Test &amp; Fazit{% endif %}
       {% else %}
-        {{ page.title }} ({{ page.provider }}, {{ page.location.city }}) – Escape Room Test & Erfahrung
+        {% assign cand_full = p_title | append: " (" | append: p_place | append: "): ★ " | append: score_str | append: "/5 Test" %}
+        {% assign cand_mid = p_title | append: " (" | append: p_place | append: ") – Test" %}
+        {% if cand_full.size <= 62 %}{{ cand_full }}{% elsif cand_mid.size <= 62 %}{{ cand_mid }}{% else %}{{ p_title }} – Test &amp; Fazit{% endif %}
       {% endif %}
     {% elsif page.layout == 'member' and current_member %}
-      {{ current_member.name }} ({{ current_member.role }}) – Escape Room Tester | Die Anrufbeantworter
+      {{ current_member.name }} – Escape Room Tester | Escape Archive
     {% elsif page.url == '/' %}
-      Escape Room Tests, Erfahrungen & Bewertungen in Deutschland | The Escape Archive
+      Escape Room Tests &amp; Bewertungen | The Escape Archive
     {% elsif page.city %}
-      Escape Rooms in {{ page.city }} – Alle Tests, Bewertungen & Erfahrungen | Escape Archive
+      {% assign cand_city = page.title | append: " | Escape Archive" %}
+      {% if cand_city.size <= 60 %}{{ cand_city }}{% else %}{{ page.title }}{% endif %}
     {% else %}
-      {{ page.title }} | The Escape Archive
+      {% if page.title contains 'Escape Archive' %}
+        {{ page.title }}
+      {% elsif page.title.size <= 43 %}
+        {{ page.title }} | Escape Archive
+      {% else %}
+        {{ page.title }}
+      {% endif %}
     {% endif %}
   {% endcapture %}
   <title>{{ seo_title | strip_newlines | strip }}</title>
 
   {% assign desc_len = page.description | strip_html | strip_newlines | size %}
   {% assign sum_len = page.summary | strip_html | strip_newlines | size %}
-  {% capture meta_desc %}
+  {% capture raw_meta_desc %}
     {% if page.layout == 'review' %}
+      {% assign prov_lc = page.provider | downcase %}
+      {% assign city_lc = page.location.city | downcase %}
+      {% capture place_no_dup %}{% if page.online %}Online{% elsif city_lc != "" and prov_lc contains city_lc %}{{ page.provider }}{% elsif page.location.city %}{{ page.provider }}, {{ page.location.city }}{% else %}{{ page.provider }}{% endif %}{% endcapture %}
+      {% assign place_no_dup = place_no_dup | strip %}
       {% if page.planned %}
-        {{ page.title }} bei {{ page.provider }}{% if page.online %} (Online){% elsif page.location.city %} in {{ page.location.city }}{% endif %}: Geplanter Einsatz am {{ page.visit_date | date: "%d.%m.%Y" }} – {{ page.summary | strip_html | strip_newlines | truncate: 110 }}
+        {{ page.title }} ({{ place_no_dup }}): Geplanter Test am {{ page.visit_date | date: "%d.%m.%Y" }}. {{ page.summary }}
       {% elsif page.pending %}
-        {{ page.title }} ({{ page.provider }}{% if review_place != "" %}, {{ review_place }}{% endif %}) – {% if page.online %}Online Escape{% elsif page.outdoor %}Outdoor Game{% else %}Escape Room{% endif %} Ermittlungsakte von Die Anrufbeantworter wird aktuell ausgewertet.
+        {{ page.title }} ({{ place_no_dup }}): Unsere Ermittlungsakte wird aktuell ausgewertet. Bald findest du hier den vollständigen Testbericht und unsere Bewertung.
       {% elsif sum_len > 0 %}
-        {{ page.title }} ({{ page.provider }}{% if review_place != "" %}, {{ review_place }}{% endif %}) im Test: ★ {{ calculated_avg | round: 1 }}/5. {{ page.summary | strip_html | strip_newlines | truncate: 115 }}
+        {{ page.title }} ({{ place_no_dup }}): ★ {{ score_str }}/5 im Test. {{ page.summary }}
       {% else %}
-        {{ page.title }} ({{ page.provider }}{% if review_place != "" %}, {{ review_place }}{% endif %}) – Ausführlicher {% if page.online %}Online Escape{% elsif page.outdoor %}Outdoor Game{% else %}Escape Room{% endif %} Testbericht, Bewertung und Erfahrungen von Die Anrufbeantworter.
+        {{ page.title }} ({{ place_no_dup }}) – Ausführlicher {% if page.online %}Online Escape{% elsif page.outdoor %}Outdoor Game{% else %}Escape Room{% endif %} Testbericht, Bewertung und Erfahrungen von Die Anrufbeantworter.
       {% endif %}
     {% elsif desc_len > 0 %}
-      {{ page.description | strip_html | strip_newlines | truncate: 160 }}
+      {{ page.description }}
     {% elsif page.layout == 'member' and current_member %}
-      Ermittler-Akte {{ current_member.name }} ({{ current_member.role }}) vom Escape Room Tester-Team Die Anrufbeantworter: {{ current_member.bio | strip_html | strip_newlines }}
+      Ermittler-Akte {{ current_member.name }} ({{ current_member.role }}) vom Escape Room Tester-Team Die Anrufbeantworter: {{ current_member.bio }}
     {% elsif page.city %}
       Escape Rooms in {{ page.city }}: Alle unabhängigen Erfahrungsberichte, Tests und Bewertungen zu Live Escape Games in {{ page.city }} im Überblick.
     {% else %}
       {{ site.description }}
     {% endif %}
   {% endcapture %}
+  {% assign meta_desc = raw_meta_desc | truncate_seo: 155 %}
 
-  <meta name="description" content="{{ meta_desc | strip_newlines | strip | escape }}">
+  <meta name="description" content="{{ meta_desc | escape }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <link rel="alternate" hreflang="de" href="{{ site.url }}{{ page.url }}">
   <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.url }}">
 
   <!-- SEO & Robots Directives -->
-  <link rel="shortcut icon" type="image/png" href="{{ '/favicon.png?v=4' | relative_url }}">
-  <link rel="icon" type="image/png" sizes="512x512" href="{{ '/favicon.png?v=4' | relative_url }}">
-  <link rel="apple-touch-icon" href="{{ '/favicon.png?v=4' | relative_url }}">
+  <link rel="shortcut icon" type="image/png" href="{{ '/favicon.png?v=5' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/favicon.png?v=5' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/favicon.png?v=5' | relative_url }}">
   <meta name="author" content="Die Anrufbeantworter (The Escape Archive)">
-  {% if page.pending == true or page.noindex == true %}
+  {% if page.pending == true or page.planned == true or page.noindex == true %}
   <meta name="robots" content="noindex, follow">
   {% else %}
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -87,25 +119,29 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="The Escape Archive • Die Anrufbeantworter">
   <meta property="og:title" content="{{ seo_title | strip_newlines | strip | escape }}">
-  <meta property="og:type" content="{% if page.layout == 'review' %}article{% elsif page.layout == 'member' %}profile{% else %}website{% endif %}">
+  <meta property="og:type" content="{% if page.layout == 'review' or page.article_schema %}article{% elsif page.layout == 'member' %}profile{% else %}website{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <meta property="og:description" content="{{ meta_desc | strip_newlines | strip | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
   <meta property="og:image" content="{{ site.url }}/assets/images/{{ og_img | strip }}">
   <meta property="og:image:alt" content="{{ og_img_alt | strip | escape }}">
   {% if page.layout == 'review' and page.visit_date %}
   <meta property="article:published_time" content="{{ page.visit_date | date_to_xmlschema }}">
   <meta property="article:author" content="{{ site.url }}/team/">
   <meta property="article:section" content="Escape Room Tests">
+  {% elsif page.article_schema and page.date_published %}
+  <meta property="article:published_time" content="{{ page.date_published | date_to_xmlschema }}">
+  <meta property="article:modified_time" content="{{ page.last_modified_at | default: page.date_published | date_to_xmlschema }}">
+  <meta property="article:author" content="{{ site.url }}/team/">
   {% endif %}
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ seo_title | strip_newlines | strip | escape }}">
-  <meta name="twitter:description" content="{{ meta_desc | strip_newlines | strip | escape }}">
+  <meta name="twitter:description" content="{{ meta_desc | escape }}">
   <meta name="twitter:image" content="{{ site.url }}/assets/images/{{ og_img | strip }}">
   <meta name="twitter:image:alt" content="{{ og_img_alt | strip | escape }}">
 
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261124">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261219">
 
   {% if page.url == '/karte/' %}
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
@@ -113,6 +149,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+" crossorigin=""/>
   {% endif %}
 
+  {% if page.url != '/404.html' %}
   <!-- Schema.org BreadcrumbList -->
   <script type="application/ld+json">
   {
@@ -131,24 +168,36 @@
         "position": 2,
         "name": "Fall-Archiv",
         "item": "{{ site.url }}/archiv/"
-      },
+      }{% if show_city_crumb %},
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "{{ page.title | escape }}{% if page.online %} (Online){% elsif page.location.city %} ({{ page.location.city | escape }}){% endif %}",
+        "name": {{ page.location.city | jsonify }},
+        "item": "{{ site.url }}/city/{{ city_slug }}/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": {{ page.title | jsonify }},
         "item": "{{ site.url }}{{ page.url }}"
-      }
+      }{% else %},
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": {{ page.title | jsonify }},
+        "item": "{{ site.url }}{{ page.url }}"
+      }{% endif %}
       {% elsif page.city %}
       ,{
         "@type": "ListItem",
         "position": 2,
-        "name": "Regionale Archive",
+        "name": "Städte",
         "item": "{{ site.url }}/city/"
       },
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "Escape Rooms in {{ page.city | escape }}",
+        "name": {{ page.city | jsonify }},
         "item": "{{ site.url }}{{ page.url }}"
       }
       {% elsif page.url contains '/hall-of-fame/' and page.url != '/hall-of-fame/' %}
@@ -161,20 +210,20 @@
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "{{ page.title | escape }}",
+        "name": {{ page.title | jsonify }},
         "item": "{{ site.url }}{{ page.url }}"
       }
       {% elsif page.layout == 'member' %}
       ,{
         "@type": "ListItem",
         "position": 2,
-        "name": "Über uns – Die Anrufbeantworter",
+        "name": "Über uns",
         "item": "{{ site.url }}/team/"
       },
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "{{ page.member_name | escape }}",
+        "name": {{ page.member_name | jsonify }},
         "item": "{{ site.url }}{{ page.url }}"
       }
       {% elsif page.url contains '/raetsel/' and page.url != '/raetsel/' %}
@@ -187,20 +236,21 @@
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "{{ page.title | escape }}",
+        "name": {{ page.title | jsonify }},
         "item": "{{ site.url }}{{ page.url }}"
       }
       {% elsif page.url != '/' %}
       ,{
         "@type": "ListItem",
         "position": 2,
-        "name": "{{ page.title | escape }}",
+        "name": {{ page.title | jsonify }},
         "item": "{{ site.url }}{{ page.url }}"
       }
       {% endif %}
     ]
   }
   </script>
+  {% endif %}
 
   {% if page.url == '/' %}
   <!-- Schema.org WebSite & Organization for Homepage -->
@@ -214,7 +264,7 @@
         "url": "{{ site.url }}/",
         "name": "The Escape Archive",
         "alternateName": "Die Anrufbeantworter – Escape Room Tests",
-        "description": "{{ site.description | escape }}",
+        "description": {{ site.description | jsonify }},
         "inLanguage": "de-DE",
         "publisher": {
           "@id": "{{ site.url }}/#organization"
@@ -240,25 +290,31 @@
   {% endif %}
 
   {% if page.layout == 'review' and page.pending != true and page.planned != true %}
+  {% assign rev_prov_lc = page.provider | downcase %}
+  {% assign rev_city_lc = page.location.city | downcase %}
+  {% capture rev_schema_place %}{% if page.online %}Online{% elsif rev_city_lc != "" and rev_prov_lc contains rev_city_lc %}{{ page.provider }}{% elsif page.location.city %}{{ page.provider }}, {{ page.location.city }}{% else %}{{ page.provider }}{% endif %}{% endcapture %}
   {% capture full_review_body %}{{ page.summary | strip_html | strip_newlines }} Atmosphäre: {{ page.ratings.atmosphere.text | strip_html | strip_newlines }} Story: {{ page.ratings.story.text | strip_html | strip_newlines }} Rätsel: {{ page.ratings.puzzles.text | strip_html | strip_newlines }} {% if page.online %}Gestaltung & Technik{% elsif page.outdoor %}Routenführung{% else %}Kulisse{% endif %}: {{ page.ratings.scenery.text | strip_html | strip_newlines }} {% if page.online %}Hinweissystem & Support{% elsif page.outdoor %}Support{% else %}Gamemaster{% endif %}: {{ page.ratings.gamemaster.text | strip_html | strip_newlines }}{% endcapture %}
+  {% capture rev_schema_name %}{{ page.title }} ({{ rev_schema_place | strip }}) – Test & Erfahrung{% endcapture %}
+  {% capture rev_schema_headline %}{{ page.title }} ({{ page.provider }}) – {% if page.online %}Online Escape{% elsif page.outdoor %}Outdoor Game{% else %}Escape Room{% endif %} Testbericht{% endcapture %}
+  {% capture rev_item_name %}{{ page.title }} – {{ page.provider }}{% endcapture %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org/",
     "@type": "Review",
-    "name": "{{ page.title | escape }} ({{ page.provider | escape }}{% if page.online %}, Online{% elsif page.location.city %}, {{ page.location.city | escape }}{% endif %}) – Test & Erfahrung",
-    "headline": "{{ page.title | escape }} ({{ page.provider | escape }}) – {% if page.online %}Online Escape{% elsif page.outdoor %}Outdoor Game{% else %}Escape Room{% endif %} Testbericht",
+    "name": {{ rev_schema_name | jsonify }},
+    "headline": {{ rev_schema_headline | jsonify }},
     "inLanguage": "de-DE",
     "url": "{{ site.url }}{{ page.url }}",
     "datePublished": "{{ page.visit_date | date_to_xmlschema }}",
     "itemReviewed": {
       "@type": "{% if page.online %}Game{% else %}LocalBusiness{% endif %}",
-      "name": "{{ page.title | escape }} – {{ page.provider | escape }}",
+      "name": {{ rev_item_name | jsonify }},
       "image": "{{ site.url }}/assets/images/{% if page.thumbnail %}{{ page.thumbnail }}{% elsif page.images.size > 0 %}{{ page.images[0] }}{% else %}logo-escape-archive_800.webp{% endif %}"{% if page.website %},
-      "sameAs": "{{ page.website }}"{% endif %}{% if page.online != true %}{% if page.location.city or page.location.address %},
+      "sameAs": {{ page.website | jsonify }}{% endif %}{% if page.online != true %}{% if page.location.city or page.location.address %},
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "{{ page.location.address | escape }}",
-        "addressLocality": "{{ page.location.city | escape }}",
+        "streetAddress": {{ page.location.address | jsonify }},
+        "addressLocality": {{ page.location.city | jsonify }},
         "addressCountry": "{% if page.url contains 'CH_' %}CH{% else %}DE{% endif %}"
       }{% endif %}{% if page.location.lat and page.location.lng %},
       "geo": {
@@ -270,10 +326,30 @@
     },
     "reviewRating": {
       "@type": "Rating",
-      "ratingValue": "{{ calculated_avg | round: 1 }}",
+      "ratingValue": "{{ score_str }}",
       "bestRating": "5",
       "worstRating": "1"
-    },
+    }{% if page.pros.size > 0 %},
+    "positiveNotes": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {% for pro in page.pros %}{
+          "@type": "ListItem",
+          "position": {{ forloop.index }},
+          "name": {{ pro | jsonify }}
+        }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ]
+    }{% endif %}{% if page.cons.size > 0 %},
+    "negativeNotes": {
+      "@type": "ItemList",
+      "itemListElement": [
+        {% for con in page.cons %}{
+          "@type": "ListItem",
+          "position": {{ forloop.index }},
+          "name": {{ con | jsonify }}
+        }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ]
+    }{% endif %},
     "author": {
       "@type": "Organization",
       "name": "Die Anrufbeantworter",
@@ -288,13 +364,13 @@
         "url": "{{ site.url }}/assets/images/logo-escape-archive_800.webp"
       }
     },
-    "reviewBody": "{{ full_review_body | strip | escape }}"
+    "reviewBody": {{ full_review_body | strip | jsonify }}
   }
   </script>
   {% endif %}
 
   {% if page.city %}
-  {% assign city_schema_reviews = site.reviews | where: "location.city", page.city | where_exp: "item", "item.pending != true" | where_exp: "item", "item.online != true" %}
+  {% assign city_schema_reviews = site.reviews | where: "location.city", page.city | where_exp: "item", "item.pending != true" | where_exp: "item", "item.planned != true" | where_exp: "item", "item.online != true" | sort_by_rating %}
   {% if city_schema_reviews.size > 0 %}
   <script type="application/ld+json">
   {
@@ -305,10 +381,11 @@
     "numberOfItems": {{ city_schema_reviews.size }},
     "itemListElement": [
       {% for rev in city_schema_reviews %}
+      {% capture rev_li_name %}{{ rev.title }} ({{ rev.provider }}){% endcapture %}
       {
         "@type": "ListItem",
         "position": {{ forloop.index }},
-        "name": "{{ rev.title | escape }} ({{ rev.provider | escape }})",
+        "name": {{ rev_li_name | jsonify }},
         "url": "{{ site.url }}{{ rev.url }}"
       }{% unless forloop.last %},{% endunless %}
       {% endfor %}
@@ -325,9 +402,9 @@
     "@type": "ProfilePage",
     "mainEntity": {
       "@type": "Person",
-      "name": "{{ current_member.name | escape }}",
-      "jobTitle": "{{ current_member.role | escape }}",
-      "description": "{{ current_member.bio | escape }}",
+      "name": {{ current_member.name | jsonify }},
+      "jobTitle": {{ current_member.role | jsonify }},
+      "description": {{ current_member.bio | jsonify }},
       "image": "{{ site.url }}/assets/images/{{ current_member.image }}",
       "url": "{{ site.url }}{{ page.url }}",
       "memberOf": {
@@ -340,16 +417,18 @@
   </script>
   {% endif %}
 
-  {% if page.url == '/was-ist-ein-escape-room/' or page.url == '/arten-von-raetseln/' or page.url == '/schloss-typen/' or page.url == '/philosophie/' or page.url == '/bewertungssystem/' %}
+  {% if page.article_schema %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "{{ page.title | escape }}",
-    "description": "{{ meta_desc | strip_newlines | strip | escape }}",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ meta_desc | jsonify }},
     "inLanguage": "de-DE",
     "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
     "image": "{{ site.url }}/assets/images/logo-escape-archive_800.webp",
+    {% if page.date_published %}"datePublished": "{{ page.date_published | date_to_xmlschema }}",
+    "dateModified": "{{ page.last_modified_at | default: page.date_published | date_to_xmlschema }}",{% endif %}
     "author": {
       "@type": "Organization",
       "name": "Die Anrufbeantworter",
@@ -380,7 +459,7 @@
             src="/assets/images/logo-escape-archive_800.webp"
             srcset="/assets/images/logo-escape-archive_400.webp 400w, /assets/images/logo-escape-archive_600.webp 600w, /assets/images/logo-escape-archive_800.webp 800w"
             sizes="(max-width: 600px) 190px, 260px"
-            alt="The Escape Archive - Escape Room Reviews & Analysen"
+            alt="The Escape Archive - Escape Room Reviews &amp; Analysen"
             class="site-logo"
             width="260"
             height="142"
@@ -413,12 +492,47 @@
     </nav>
 
     <main>
+      {% if page.url != '/' and page.url != '/404.html' %}
+      <nav class="breadcrumb" aria-label="Breadcrumbs">
+        <ol>
+          <li><a href="/">Startseite</a></li>
+          {% if page.layout == 'review' %}
+            <li><a href="/archiv/">Fall-Archiv</a></li>
+            {% if show_city_crumb %}
+              <li><a href="/city/{{ city_slug }}/">{{ page.location.city }}</a></li>
+            {% endif %}
+            <li><a href="{{ page.url }}" aria-current="page">{{ page.title }}</a></li>
+          {% elsif page.city %}
+            <li><a href="/city/">Städte</a></li>
+            <li><a href="{{ page.url }}" aria-current="page">{{ page.city }}</a></li>
+          {% elsif page.url contains '/hall-of-fame/' and page.url != '/hall-of-fame/' %}
+            <li><a href="/hall-of-fame/">Hall of Fame</a></li>
+            <li><a href="{{ page.url }}" aria-current="page">{{ page.title }}</a></li>
+          {% elsif page.layout == 'member' %}
+            <li><a href="/team/">Über uns</a></li>
+            <li><a href="{{ page.url }}" aria-current="page">{{ page.member_name }}</a></li>
+          {% elsif page.url contains '/raetsel/' and page.url != '/raetsel/' %}
+            <li><a href="/raetsel/">Trainingslager</a></li>
+            <li><a href="{{ page.url }}" aria-current="page">{{ page.title }}</a></li>
+          {% else %}
+            <li><a href="{{ page.url }}" aria-current="page">{{ page.title }}</a></li>
+          {% endif %}
+        </ol>
+      </nav>
+      {% endif %}
+
       {{ content }}
     </main>
 
     <footer id="footer">
       <p class="footer-brand">&copy; {{ site.time | date: "%Y" }} The Escape Archive • Die Anrufbeantworter</p>
       <div class="footer-links">
+        <a href="/escape-rooms-nrw/">Escape Rooms NRW</a>
+        <span class="footer-sep">•</span>
+        <a href="/outdoor-escape-games/">Outdoor Games</a>
+        <span class="footer-sep">•</span>
+        <a href="/online-escape-rooms/">Online Escape</a>
+        <span class="footer-sep">•</span>
         <a href="/philosophie/">Unsere Philosophie</a>
         <span class="footer-sep">•</span>
         <a href="/bewertungssystem/">Bewertungssystem</a>
@@ -444,7 +558,7 @@
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin=""></script>
   {% endif %}
 
-  <script src="/assets/js/main.js?v=20261124"></script>
+  <script src="/assets/js/main.js?v=20261219"></script>
   <script data-goatcounter="https://nairolf22.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 

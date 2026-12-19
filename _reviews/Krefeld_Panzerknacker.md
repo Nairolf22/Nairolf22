@@ -37,4 +37,17 @@ ratings:
     score: 5.0
     text: "Ein freundlicher Umgang ist unserer Gruppe extrem wichtig, und genau das haben wir hier erlebt. Die Betreuung war ausgezeichnet – von den einleitenden E-Mails zum Stimmungsaufbau bis hin zur Spielleitung vor Ort. Wir fühlten uns nie im Stich gelassen, erhielten aber auch keine unnötigen Hinweise, die den Spielspaß hätten bremsen können."
 summary: "Herausragende Atmosphäre, authentische Kulisse und echter Nervenkitzel durch Zeitdruck und Rahmenhandlung. Dass wir uns Platz 1 auf der Bestenliste sichern konnten, war das Sahnehäubchen auf einem ohnehin gelungenen Besuch. Wir freuen uns auf die weiteren Räume in Krefeld!"
+facts:
+  players: "2–8 Personen"
+  duration: "ca. 90 Minuten"
+  difficulty: "Mittel (Erfahren & Fortgeschritten)"
+  age: "Ab 13 Jahren"
+  scare: "Kein Horror"
+  theme: "Bankraub / Ost-Berlin 1982"
+pros:
+  - "Überragende Atmosphäre mit echtem Nervenkitzel und Einspielern"
+  - "Authentische Kulisse mit Originalstücken aus der DDR"
+  - "Hervorragende Parallelität für große Teams und Top-Betreuung"
+cons:
+  - "Hohe Rätseldichte erfordert gute Koordination in größeren Gruppen"
 ---

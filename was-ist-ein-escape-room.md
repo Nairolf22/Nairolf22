@@ -1,8 +1,11 @@
 ---
 layout: default
-title: "Was ist ein Escape Room? Erklärung, Ablauf & Tipps für Anfänger"
-description: "Der ultimative Guide für Anfänger: Was ist ein Escape Room? Wie läuft das Spiel ab? Bin ich wirklich eingesperrt? Alles über Gen 1.0, 2.0 und 3.0."
+title: "Was ist ein Escape Room? Ablauf & Tipps"
+description: "Guide für Anfänger: Was ist ein Escape Room? Wie läuft das Spiel ab, bin ich wirklich eingesperrt und was bedeuten Gen 1.0, 2.0 und 3.0?"
 permalink: /was-ist-ein-escape-room/
+article_schema: true
+date_published: 2026-01-07
+last_modified_at: 2026-12-19
 ---
 
 <script type="application/ld+json">
@@ -103,7 +106,7 @@ permalink: /was-ist-ein-escape-room/
         </p>
 
         <div style="margin-bottom: 1.5rem;">
-            <h4 style="margin-bottom: 5px; color: #000; text-transform: uppercase;">1. Generation: Die Ära der Vorhängeschlösser</h4>
+            <h3 style="margin-bottom: 5px; color: #000; text-transform: uppercase;">1. Generation: Die Ära der Vorhängeschlösser</h3>
             <p style="margin-top: 0;">In den Anfängen lag der Fokus fast ausschließlich auf der Logik der Rätsel.</p>
             <ul style="list-style-type: square; padding-left: 20px;">
                 <li><strong>Klassische Mechanik:</strong> Es dominieren physische Schlüssel und Zahlenschlösser.</li>
@@ -116,7 +119,7 @@ permalink: /was-ist-ein-escape-room/
         </div>
 
         <div style="margin-bottom: 1.5rem;">
-            <h4 style="margin-bottom: 5px; color: #000; text-transform: uppercase;">2. Generation: Immersion und Technik</h4>
+            <h3 style="margin-bottom: 5px; color: #000; text-transform: uppercase;">2. Generation: Immersion und Technik</h3>
             <p style="margin-top: 0;">Moderne Räume setzen auf ein „Mittendrin-Gefühl“ und ersetzen mechanische Schlösser durch Technologie.</p>
             <ul style="list-style-type: square; padding-left: 20px;">
                 <li><strong>Technische Spielereien:</strong> Sensoren, Magnete und manuelle Mechanismen treten an die Stelle von Vorhängeschlössern.</li>
@@ -129,7 +132,7 @@ permalink: /was-ist-ein-escape-room/
         </div>
 
         <div style="margin-bottom: 1.5rem;">
-            <h4 style="margin-bottom: 5px; color: #000; text-transform: uppercase;">3. Generation & Sonderformen: Theater und Live-Interaktion</h4>
+            <h3 style="margin-bottom: 5px; color: #000; text-transform: uppercase;">3. Generation &amp; Sonderformen: Theater und Live-Interaktion</h3>
             <p style="margin-top: 0;">Hier verschwimmen die Grenzen zum interaktiven Theater.</p>
             <ul style="list-style-type: square; padding-left: 20px;">
                 <li><strong>Live-Schauspieler:</strong> Darsteller sind fester Bestandteil des Spiels, interagieren mit den Spielern und bleiben konsequent in ihrer Rolle.</li>
@@ -171,6 +174,28 @@ permalink: /was-ist-ein-escape-room/
                 >> DIESE 5 RÄTSEL-ARTEN SOLLTEST DU KENNEN
             </a>
         </div>
+
+<section class="faq-section" aria-labelledby="faq-heading">
+<h2 id="faq-heading">Häufige Fragen (FAQ)</h2>
+<div class="faq-list">
+<details class="faq-item" open>
+<summary>Was ist ein Escape Room?</summary>
+<div class="faq-answer"><p>Ein Escape Room ist ein physisches Abenteuer-Spiel, bei dem eine Gruppe von Spielern in einem thematisch gestalteten Raum Rätsel lösen muss, um eine Mission zu erfüllen (oft: Entkommen) – meist innerhalb von 60 Minuten.</p></div>
+</details>
+<details class="faq-item">
+<summary>Bin ich im Escape Room wirklich eingesperrt?</summary>
+<div class="faq-answer"><p>Nein. In Deutschland schreiben Sicherheitsvorschriften vor, dass Türen im Notfall immer entriegelt sind oder es Panik-Knöpfe (Not-Aus) gibt. Man kann den Raum jederzeit verlassen.</p></div>
+</details>
+<details class="faq-item">
+<summary>Wie lange dauert ein Escape Room?</summary>
+<div class="faq-answer"><p>Der Standard liegt bei 60 Minuten. Es gibt jedoch auch erweiterte Erlebnisse mit 75, 90 oder sogar 120 Minuten Spielzeit.</p></div>
+</details>
+<details class="faq-item">
+<summary>Was ist der Unterschied zwischen Escape Rooms der 1., 2. und 3. Generation?</summary>
+<div class="faq-answer"><p>Räume der 1. Generation setzen vor allem auf klassische Zahlenschlösser und Schlüssel. Die 2. Generation nutzt versteckte Sensoren, Magnetmechanismen und detailreiche Kulissen für hohe Immersion. In der 3. Generation verschmelzen interaktives Theater, Live-Schauspieler und adaptive Storylines zu einem filmreifen Gesamterlebnis.</p></div>
+</details>
+</div>
+</section>
 
         <div style="margin-top: 3rem; padding: 20px; border: 2px solid var(--rust-primary); text-align: center; background: rgba(255,255,255,0.8); transform: rotate(1deg); box-shadow: 5px 5px 15px rgba(0,0,0,0.1);">
             <p style="margin: 0; font-weight: bold; font-size: 1.1rem;">

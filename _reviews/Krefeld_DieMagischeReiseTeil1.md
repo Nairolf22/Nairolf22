@@ -34,4 +34,17 @@ ratings:
     text: "Der Service war professionell und herzlich. Die Spielleitung hat ihre Rolle inklusive der passenden „Panik“ sehr überzeugend gespielt. Das Hinweissystem war perfekt in die Story integriert, sodass sich Tipps nie wie externe Hilfe anfühlten. Auch die Nachbesprechung war top."
     
 summary: "Ein magischer, extrem familienfreundlicher Raum, der vor allem durch seine hochwertige Kulisse und die dichte Atmosphäre besticht."
+facts:
+  players: "2–6 Personen"
+  duration: "ca. 90 Minuten"
+  difficulty: "Leicht (Familien & Einsteiger)"
+  age: "Ab 8 Jahren"
+  scare: "Kein Horror / Familienfreundlich"
+  theme: "Fantasy & Magie"
+pros:
+  - "Genialer Einstieg und dichte Atmosphäre ohne sichtbare Technik"
+  - "Hochwertige Materialien (Glas, Holz) mit tollen Nebeleffekten"
+  - "Intuitive Rätsel und herausragend spielintegrierte Spielleitung"
+cons:
+  - "Schlichte, lineare Geschichte – für Profis weniger fordernd"
 ---

@@ -41,4 +41,18 @@ Die Begrüßung und das Briefing empfanden wir als etwas unpersönlich, da mehre
 
 Die Hilfestellungen während des Spiels kamen teils zu einem Zeitpunkt, als wir die Lösung bereits gefunden hatten, oder waren in ihrer Art etwas zu direkt formuliert."
 summary: "Ein optisch gelungener Raum für Sherlock-Fans, der vor allem für kleinere Gruppen (2–4 Personen) zu empfehlen ist, um die Linearität und die Atmosphäre voll auskosten zu können."
+facts:
+  players: "2–6 Personen"
+  duration: "60 Minuten"
+  difficulty: "Schwer"
+  age: "Ab 14 Jahren"
+  scare: "Kein Horror / Leicht düster"
+  theme: "Detektiv (Sherlock Holmes)"
+pros:
+  - "Liebevolle, detailreiche Kulisse mit viktorianischem Flair"
+  - "Stimmige Einbettung in die Welt von Sherlock Holmes"
+cons:
+  - "Streng linear – bei großen Gruppen drohen Wartezeiten"
+  - "Verzögerte Auslösung einiger technischer Mechanismen"
+  - "Unpersönlicher, stressiger Empfang und teils ungünstige Tipps"
 ---

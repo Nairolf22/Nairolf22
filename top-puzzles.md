@@ -1,8 +1,9 @@
 ---
 layout: default
-title: Die Top 5 der Rätsel
-description: "Die besten Escape Room Rätsel: Unsere Top 5 für kreative, logische und perfekt in die Story integrierte Aufgaben."
+title: "Top 5 Escape Rooms: Beste Rätsel"
+description: "Die besten Escape-Room-Rätsel im Test: Unsere Top 5 für logische Aufgaben, starken Spielfluss, abwechslungsreiche Haptik und clevere Team-Mechaniken."
 permalink: /hall-of-fame/top-puzzles/
+last_modified_at: 2026-12-19
 ---
 
 {% assign ranked_rooms = "" %}

@@ -2,7 +2,7 @@
 layout: review
 title: "Die Verbannung des dunklen Lords"
 provider: "Mining Adventure World"
-website: "https://miningadventureworld.de/das-geheimdepot-escape-rooms/theater-escape-rooms-dorsten/die-verbannung-des-dunklen-lords/"
+website: "https://www.miningadventureworld.de/dorsten/escape-rooms/die-verbannung-des-dunklen-lords"
 location:
   city: "Dorsten"
   address: "Fürst-Leopold-Platz 1, 46284 Dorsten"
@@ -37,4 +37,18 @@ ratings:
       Der Gamemaster trat als Mitschüler auf und war in seiner Rolle sehr engagiert, authentisch und motiviert. Das Schauspiel hat Spaß gemacht. Abzüge gibt es für das 'Hint-System': Die eingespielten Anweisungen waren akustisch teils schwer zu verstehen. Auch wenn die Idee, zusätzliche Hilfe durch den Mitschüler zu geben, gut war, kamen diese Hilfen manchmal etwas plump daher.
 
 summary: "Ein Raum für Potter-Fans, der jedoch nicht mit der aktuellen 'Elite' der Escape Rooms mithalten kann. Wir fanden einige gute Ansätze, wurden aber durch technische Ungenauigkeiten, teils eher leer wirkende Kulissen und ein schwaches Finale etwas ernüchtert. Der engagierte Gamemaster holt einiges raus, aber insgesamt bleibt das Erlebnis im Durchschnitt stecken. Für uns passt das Preis-Leistungs-Verhältnis hier leider nicht."
+facts:
+  players: "2–6 Personen"
+  duration: "90 Minuten"
+  difficulty: "Mittel (3/5)"
+  age: "Ab 10 Jahren"
+  scare: "Düster, familienfreundlich (Live-Schauspieler)"
+  theme: "Fantasy & Zauberei"
+pros:
+  - "Engagierter, authentischer Gamemaster in der Mitschüler-Rolle"
+  - "Unterhaltsamer Einstieg und detaillierter Schlussraum"
+cons:
+  - "Starke Schwankungen bei der Kulisse; sichtbare Heizungen und Kabel"
+  - "Hakelige Zauberstab-Technik und sehr lineare Rätselstruktur"
+  - "Schwer verständliche Hinweise und ernüchterndes Finale"
 ---

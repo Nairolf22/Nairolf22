@@ -45,4 +45,18 @@ summary: "Einmal wie James Bond fühlen? Der Escape Room Secret Service überzeu
 
 Empfehlung: Ideal für Gruppen mit 3–5 Personen, egal ob Einsteiger oder leicht Fortgeschrittene. Wer Spaß an logischen Rätseln mit sauberem Ablauf sucht, ist hier gut aufgehoben – Fans besonders spektakulärer Kulissen könnten sich aber etwas mehr „Geheimagenten-Flair“ wünschen.
 "
+facts:
+  players: "4–12 Personen (Duell bis 24)"
+  duration: "60 Minuten"
+  difficulty: "Mittel"
+  age: "Ab 14 Jahren"
+  scare: "Kein Horror"
+  theme: "Agenten & Spionage"
+pros:
+  - "Hervorragender, flexibler und sehr freundlicher Gamemaster-Service"
+  - "Einwandfrei funktionierende Technik und solide Raumgestaltung"
+  - "Nachvollziehbare Agenten-Story mit gelungener Rätselvielfalt"
+cons:
+  - "Wenig Spezialwerkzeug-Gimmicks oder echte Wow-Momente"
+  - "Leichter Überhang an visuellen Rätseln"
 ---

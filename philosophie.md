@@ -1,8 +1,11 @@
 ---
 layout: default
-title: "Escape Room Tipps & Tricks: Der ultimative Taktik-Guide für Teams"
-description: "Unser Taktik-Guide für Escape Rooms: Erfolgreiche Strategien, Tipps und Philosophie für Anfänger und Profi-Teams."
+title: "Escape Room Tipps & Taktik-Guide für Teams"
+description: "Unser Taktik-Guide für Escape Rooms: Bewährte Strategien, Team-Rollen und Profi-Tipps für Anfänger und erfahrene Rätsel-Teams auf einen Blick."
 permalink: /philosophie/
+article_schema: true
+date_published: 2026-01-06
+last_modified_at: 2026-12-19
 ---
 
 <div class="review-dossier">
@@ -25,9 +28,9 @@ permalink: /philosophie/
 
         <hr style="border: 0; border-top: 2px dashed #999; margin: 2rem 0;">
 
-        <h3 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px;">
+        <h2 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px; font-size: 1.17rem;">
             Das Team: Spezialisten für jede Lage
-        </h3>
+        </h2>
         <p>
             Wir treten im Kern als <strong>Sechser-Team</strong> an. Unsere größte Stärke ist die Vielfalt – wir decken fast jedes Anforderungsprofil eines Rätsels ab:
         </p>
@@ -40,33 +43,33 @@ permalink: /philosophie/
 
         <hr style="border: 0; border-top: 2px dashed #999; margin: 2rem 0;">
 
-        <h3 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px;">
+        <h2 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px; font-size: 1.17rem;">
             Unsere Strategie: Vom Ausschwärmen zum Echo
-        </h3>
+        </h2>
         
         <div style="margin-bottom: 1.5rem;">
-            <h4 style="margin-bottom: 5px; color: #000;">1. Organisches Ausschwärmen</h4>
+            <h3 style="margin-bottom: 5px; color: #000; font-size: 1rem;">1. Organisches Ausschwärmen</h3>
             <p style="margin-top: 0;">
                 Sobald der Raum startet, gibt es keine starre Hierarchie. Wir schwärmen aus und sammeln alles, was nicht niet- und nagelfest ist. Dabei bildet sich völlig organisch ein <strong>zentraler Sammelpunkt</strong> für alle Fundstücke, ohne dass dies explizit angeordnet werden muss.
             </p>
         </div>
 
         <div style="margin-bottom: 1.5rem;">
-            <h4 style="margin-bottom: 5px; color: #000;">2. Das „Informations-Echo“</h4>
+            <h3 style="margin-bottom: 5px; color: #000; font-size: 1rem;">2. Das „Informations-Echo“</h3>
             <p style="margin-top: 0;">
                 Kommunikation ist unser wichtigstes Werkzeug. Wir rufen Fundstücke und Codes laut in den Raum. Dieses akustische Echo hilft anderen Teammitgliedern, Verknüpfungen herzustellen. Ein Beispiel: Wenn Jessi „Thirty Seconds to Mars“ ruft, weil sie ein Platte der Band findet, weiß ein anderes Mitglied sofort, dass es an einem Süßigkeitenautomaten mit einem „Mars“-Riegel arbeiten muss.
             </p>
         </div>
 
         <div style="margin-bottom: 1.5rem;">
-            <h4 style="margin-bottom: 5px; color: #000;">3. Das „Frische-Augen-Prinzip“</h4>
+            <h3 style="margin-bottom: 5px; color: #000; font-size: 1rem;">3. Das „Frische-Augen-Prinzip“</h3>
             <p style="margin-top: 0;">
                 Steckt jemand fest, holen wir Verstärkung. Dabei ist entscheidend: Wir erklären dem neuen Helfer <strong>nicht</strong>, was wir bereits versucht haben. So verhindern wir, dass die helfende Person in dasselbe falsche Mindset gedrängt wird und bewahren den wertvollen, unvoreingenommenen Blick.
             </p>
         </div>
 
         <div style="margin-bottom: 1.5rem;">
-            <h4 style="margin-bottom: 5px; color: #000;">4. Das De-Briefing</h4>
+            <h3 style="margin-bottom: 5px; color: #000; font-size: 1rem;">4. Das De-Briefing</h3>
             <p style="margin-top: 0;">
                 Wir lieben paralleles Arbeiten. Da man so oft nicht jedes Rätsel selbst löst, sitzen wir nach dem Spiel oft noch eine Stunde zusammen. Wir erklären uns gegenseitig die gelösten Mechanismen, damit am Ende jeder die gesamte Logik des Raums versteht.
             </p>
@@ -74,9 +77,9 @@ permalink: /philosophie/
 
         <hr style="border: 0; border-top: 2px dashed #999; margin: 2rem 0;">
 
-        <h3 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px;">
+        <h2 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px; font-size: 1.17rem;">
             Unsere Tipps für dein Abenteuer
-        </h3>
+        </h2>
 
         <ul style="list-style: none; padding: 0;">
             <li style="margin-bottom: 1.5rem; background: rgba(0,0,0,0.03); padding: 15px; border-left: 3px solid #666;">
@@ -91,7 +94,7 @@ permalink: /philosophie/
 
             <li style="margin-bottom: 1.5rem; background: rgba(0,0,0,0.03); padding: 15px; border-left: 3px solid #666;">
                 <strong style="text-transform: uppercase; color: #000;">Die richtige Gruppengröße</strong><br>
-                In linearen Räumen (wie <a href="/reviews/Wuppertal_Sherlock/" style="color: var(--rust-primary); text-decoration: underline;">„Sherlock Holmes“</a> in Wuppertal) empfehlen wir maximal 2–4 Personen, um Wartezeiten zu vermeiden. Bei parallelen Räumen (wie <a href="/reviews/krefeld_panzerknacker/" style="color: var(--rust-primary); text-decoration: underline;">„Panzerknacker“</a> in Krefeld) ist eine größere Gruppe hingegen ein echter Vorteil.
+                In linearen Räumen (wie <a href="/reviews/Wuppertal_Sherlock/" style="color: var(--rust-primary); text-decoration: underline;">„Sherlock Holmes“</a> in Wuppertal) empfehlen wir maximal 2–4 Personen, um Wartezeiten zu vermeiden. Bei parallelen Räumen (wie <a href="/reviews/Krefeld_Panzerknacker/" style="color: var(--rust-primary); text-decoration: underline;">„Panzerknacker“</a> in Krefeld) ist eine größere Gruppe hingegen ein echter Vorteil.
             </li>
         </ul>
 

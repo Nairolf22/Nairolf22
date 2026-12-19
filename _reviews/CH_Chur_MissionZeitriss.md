@@ -32,6 +32,21 @@ ratings:
     text: "Unser Spielleiter war sehr sympathisch, professionell und motiviert. Punktabzug gibt es bei den Hinweisen: Statt uns subtil auf die Sprünge zu helfen, wurden teilweise direkt die Lösungen vorgesagt (z.B. welches Kabel zu ziehen ist), was den Rätselspaß etwas schmälert."
     
 summary: "Ein atmosphärischer Trip durch die Zeit (und den Fantasy-Wald) in Chur! 'Mission Zeitriss' überzeugt mit kreativen, haptischen Rätseln und einer tollen Kulisse im ersten Teil. Wer über ein paar Logiklöcher in der Story und sichtbare Kabel hinwegsehen kann, erlebt hier ein abwechslungsreiches Abenteuer bei enuit adventures!."
+facts:
+  players: "2–6 Personen (Duell: 6–12)"
+  duration: "60 Minuten"
+  difficulty: "Mittel bis anspruchsvoll"
+  age: "Familien & Erwachsene"
+  scare: "Kein Horror"
+  theme: "Zeitreise & Fantasy"
+pros:
+  - "Kreative, haptische Rätsel statt simpler Zahlenschlösser"
+  - "Detailverliebt gestalteter erster Bereich mit Schwarzlicht-Effekten"
+  - "Sympathische und motivierte Spielleitung"
+cons:
+  - "Unstimmiger Themenmix und verwirrender Story-Flow zum Finale"
+  - "Sichtbare Kabel und teils unzuverlässige Sensoren"
+  - "Hinweise teils zu direkt statt subtil formuliert"
 ---
 
 ## Review: Zeitreise mit kleinen Turbulenzen

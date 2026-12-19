@@ -36,4 +36,17 @@ ratings:
     text: "Die Betreuung war durchweg freundlich und professionell. Das vorhandene Hinweissystem funktioniert gut und sorgt dafür, dass man bei Hängern sanft in die richtige Richtung gelenkt wird, ohne dass einem die Lösung direkt auf dem Silbertablett serviert wird. Wir haben uns während des gesamten Aufenthalts gut aufgehoben gefühlt."
     
 summary: "Ein Muss für alle Fans der drei Fragezeichen. Das innovative Konzept rund um die zentrale Truhe und die vielen nostalgischen Referenzen machen den Besuch zu einem besonderen Erlebnis auf dem Schrottplatz von Rocky Beach."
+facts:
+  players: "2–6 Personen"
+  duration: "60 Minuten"
+  difficulty: "Einsteiger & Fortgeschrittene"
+  age: "Ab 14 Jahren (ab 8 mit Erw.)"
+  scare: "Kein Horror"
+  theme: "Detektiv (Rocky Beach)"
+pros:
+  - "Tolle 'Die drei ???'-Nostalgie mit vielen Hörspiel-Referenzen"
+  - "Originelles Rätselkonzept rund um die zentrale Truhe"
+  - "Stimmiger Schrottplatz mit überraschender Raumerweiterung"
+cons:
+  - "Ausstattung nicht ganz auf Niveau modernster High-End-Räume"
 ---

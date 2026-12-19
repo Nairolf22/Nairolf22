@@ -2,7 +2,7 @@
 layout: review
 title: "Gefangen im Schacht"
 provider: "Mining Adventure World"
-website: "https://miningadventureworld.de/das-geheimdepot-escape-rooms/theater-escape-rooms-dorsten/gefangen-im-schacht/"
+website: "https://www.miningadventureworld.de/dorsten/escape-rooms/gefangen-im-schacht"
 location:
   city: "Dorsten"
   address: "Fürst-Leopold-Platz 1, 46284 Dorsten"
@@ -33,4 +33,17 @@ ratings:
     text: "Die Spielleitung agiert als Teil der Geschichte direkt im Raum. Die Hinweise kommen organisch aus der Rolle heraus, was die Immersion unterstützt. Man muss sich als Gruppe jedoch darauf einlassen, dass der Gamemaster hier eine aktive Rolle im Geschehen spielt."
     
 summary: "Ein intensives Erlebnis, das durch seine einzigartige Kulisse in einem echten Bergwerk und das packende Live-Acting besticht. Dank moderner Technik und paralleler Rätselstruktur ist 'Gefangen im Schacht' ein absolutes Highlight für Teams, die eine starke Immersion suchen."
+facts:
+  players: "4–24 Personen"
+  duration: "90 Minuten"
+  difficulty: "Mittel (3/5)"
+  age: "Ab 12 Jahren"
+  scare: "Kein Gruselfaktor (Live-Schauspieler)"
+  theme: "Bergwerk & Sci-Fi"
+pros:
+  - "Einzigartige, absolut authentische Kulisse im echten Bergwerk"
+  - "Sehr dichte Atmosphäre durch präsenten Live-Schauspieler"
+  - "Moderne Technik und gute Parallelität für den Spielfluss"
+cons:
+  - "Sehr starke Schauspieler-Interaktion ist nicht für jedes Team ideal"
 ---

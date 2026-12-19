@@ -34,4 +34,19 @@ ratings:
     score: 1.5
     text: "Die Spielleitung war leider der gravierende Schwachpunkt unseres Besuchs. Bereits bei der Einführung wirkte der Gamemaster völlig unmotiviert und reinigte sich während des Briefings demonstrativ die Fingernägel mit einem Brieföffner, ohne dass dies Teil seiner nicht vorhandenen Rolle gewesen wäre. Er blieb mental distanziert, wirkte abgelenkt durch Tablet und Smartphone und baute keinerlei narrative Stimmung auf. Auch nach dem Spiel gab es weder die Frage nach Feedback noch eine gemeinsame Nachbesprechung offener Rätselfragen. Zudem war der Wartebereich im oberen Stockwerk ungemütlich und bot nicht einmal ausreichend Sitzplätze für unsere Gruppe."
 summary: "Ein an sich hervorragender und handwerklich toll gebauter Escape Room, der mit vielseitigen Rätseln, mehreren abwechslungsreichen Abschnitten und starken technischen Momenten glänzt. Leider wurde das Gesamterlebnis durch einen extrem lustlosen und desinteressierten Gamemaster spürbar getrübt. Wer über den schwachen Service hinwegsehen kann, bekommt im Raum selbst jedoch ein sehr gelungenes Rätselabenteuer geboten."
+facts:
+  players: "2–7 Personen"
+  duration: "70 Minuten"
+  difficulty: "Mittel bis anspruchsvoll"
+  age: "Ab 8 Jahren (mit Erw.)"
+  scare: "Kein Horror"
+  theme: "Abenteuer & Zeitreise"
+pros:
+  - "Extrem vielseitige Rätsel mit Mechanik, Haptik und Teamarbeit"
+  - "Drei abwechslungsreiche Themenbereiche mit starkem Schlussraum"
+  - "Stimmungsvolle Licht- und Tonabmischung"
+cons:
+  - "Sehr lustloser, abgelenkter Gamemaster ohne echte Nachbesprechung"
+  - "Spürbare Abnutzungsspuren an Symbolen und Felselementen"
+  - "Rote Notfall-Buzzer und Übergänge brechen punktuell die Immersion"
 ---

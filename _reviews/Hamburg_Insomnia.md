@@ -32,4 +32,17 @@ ratings:
     text: "Der Empfang und der Service waren professionell und freundlich, blieben aber auch hier eher im Standardbereich. Die Hinweise während des Spiels waren gut in die Geschichte integriert, sodass man nicht aus der Welt gerissen wurde. Zum Abschluss gab es das typische Erinnerungsfoto."
     
 summary: "Insomnia überzeugt vor allem durch einen starken, immersiven Einstieg und eine detailreiche Gestaltung. Die Weihnachtsedition fügte sich stimmig in das eigentlich düstere Szenario ein. Zwar liegt die Messlatte in Hamburg sehr hoch, doch der Raum bietet technisch saubere, kreative Rätsel und ein rundes Gesamterlebnis."
+facts:
+  players: "2–6 Personen"
+  duration: "60 Minuten"
+  difficulty: "Mittel bis anspruchsvoll"
+  age: "Ab 14 Jahren (jünger mit Erw.)"
+  scare: "Düster, kein Horror"
+  theme: "Traumwelt / Mystery"
+pros:
+  - "Besonders immersiver Einstieg in stimmungsvolles Setting"
+  - "Abwechslungsreiche, haptische Rätsel mit starkem mechanischem Finale"
+  - "Technisch einwandfreie Umsetzung und storyintegrierte Hinweise"
+cons:
+  - "Service und Ausstattung eher auf gutem Standard als Spitzenklasse"
 ---

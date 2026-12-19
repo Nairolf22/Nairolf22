@@ -33,4 +33,18 @@ ratings:
     text: "Der Empfang war anfangs etwas distanziert, taute aber schnell auf. Nach dem Spiel war die Spielleiterin extrem offen, hat uns durch noch nicht eröffnete Räume geführt und ausführliches Feedback gegeben. Das Hinweissystem im Spiel basiert auf einer KI-Stimme, was zwar thematisch passt, aber bei sehr individuellen Fehlern an seine Grenzen stößt."
     
 summary: "Ein echtes Herzensprojekt im Allgäu! 'Mission Red Crystal' punktet vor allem durch sein hervorragendes Rätseldesign und die familiäre Atmosphäre von Alpen Escape. Trotz kleinerer technischer Holperer am Ende ist der Raum für Rätselfreunde ein absolutes Muss, wenn man in der Nähe von Sonthofen ist."
+facts:
+  players: "2–6 Personen"
+  duration: "60+1 Minuten"
+  difficulty: "Mittel bis schwer"
+  age: "Ab 12 Jahren (unter 14 mit Erw.)"
+  scare: "Kein Horror"
+  theme: "High-Tech Museum"
+pros:
+  - "Überragendes, extrem kreatives Rätseldesign (inkl. Flipper & Touchpad)"
+  - "Sehr persönliches Herzensprojekt mit offenem Nachgespräch"
+  - "Starker zweiter Raum mit authentischen Server-Elementen"
+cons:
+  - "Asynchrones Intro-Video und abrupter Stopp kurz vor dem Finale"
+  - "KI-Hinweisstimme stößt bei individuellen Fehlern an Grenzen"
 ---

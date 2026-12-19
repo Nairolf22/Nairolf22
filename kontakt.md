@@ -1,8 +1,9 @@
 ---
 layout: default
-title: "Kontakt & Kooperation: Laden Sie unser Tester-Team ein"
-description: "Kontaktieren Sie The Escape Archive für Kooperationen, Einladungen zu neuen Escape Rooms oder bei Fragen zu unseren Tests."
+title: "Kontakt & Test-Einladungen"
+description: "Kontaktiere The Escape Archive für Kooperationen, Einladungen zum Testspielen neuer Escape Rooms in NRW oder Hinweise zu Fehlern auf der Website."
 permalink: /kontakt/
+last_modified_at: 2026-10-17
 ---
 
 <div class="review-dossier">
@@ -40,9 +41,9 @@ permalink: /kontakt/
 
         <hr style="border: 0; border-top: 2px dashed #999; margin: 3rem 0;">
 
-        <h3 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px;">
+        <h2 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px; font-size: 1.17rem;">
             Für Anbieter: Laden Sie uns ein!
-        </h3>
+        </h2>
         
         <p>
             <strong>Sie betreiben einen erstklassigen Escape Room?</strong><br>
@@ -57,9 +58,9 @@ permalink: /kontakt/
 
         <br>
 
-        <h3 style="color: #666; text-transform: uppercase; border-left: 5px solid #666; padding-left: 15px; margin-top: 2rem;">
+        <h2 style="color: #666; text-transform: uppercase; border-left: 5px solid #666; padding-left: 15px; margin-top: 2rem; font-size: 1.17rem;">
             Technischer Defekt?
-        </h3>
+        </h2>
         <p>
             Auch in der besten Datenbank gibt es mal einen Glitch in der Matrix.
         </p>

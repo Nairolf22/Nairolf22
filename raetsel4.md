@@ -1,8 +1,9 @@
 ---
 layout: default
-title: "Trainingsmodul: Schloss-Identifikation"
-description: "Trainingsmodul Schloss-Identifikation: Lerne die verschiedenen Schlosstypen in Escape Rooms kennen und wie man sie knackt."
+title: "Schloss-Identifikation: Quiz & Tipps"
+description: "Interaktives Schloss-Quiz für Escape Rooms: Erkenne Richtungsschloss, Kryptex, Magnetschloss & Co. anhand technischer Skizzen inklusive Profi-Tipps."
 permalink: /raetsel/schloesser/
+last_modified_at: 2026-11-24
 ---
 
 <style>

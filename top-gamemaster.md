@@ -1,8 +1,9 @@
 ---
 layout: default
-title: Die Top 5 für Gamemaster & Service
-description: "Die besten Gamemaster in Escape Rooms: Unsere Top 5 für exzellenten Service, Begrüßung und Spielführung."
+title: "Top 5 Escape Rooms: Beste Gamemaster"
+description: "Die besten Gamemaster im Test: Unsere Top 5 Escape Rooms für herausragende Spielleitung, Rollenspiel, perfektes Hinweis-Timing und herzlichen Service."
 permalink: /hall-of-fame/top-gamemaster/
+last_modified_at: 2026-12-19
 ---
 
 {% assign ranked_rooms = "" %}

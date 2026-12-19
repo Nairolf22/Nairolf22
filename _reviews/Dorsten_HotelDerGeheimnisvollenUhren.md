@@ -2,7 +2,7 @@
 layout: review
 title: "Das Hotel der geheimnisvollen Uhren"
 provider: "Mining Adventure World"
-website: "https://miningadventureworld.de/das-geheimdepot-escape-rooms/theater-escape-rooms-dorsten/das-hotel-der-geheimnisvollen-uhren/"
+website: "https://www.miningadventureworld.de/dorsten/escape-rooms/das-hotel-der-geheimnisvollen-uhren"
 location:
   city: "Dorsten"
   address: "Fürst-Leopold-Platz 1, 46284 Dorsten"
@@ -35,4 +35,18 @@ ratings:
     text: "Besonders positiv hervorzuheben ist die Integration der Spielleitung als Live-Charakter. Hinweise wurden 'in-character' gegeben, was sich deutlich organischer anfühlt als eine Stimme über Lautsprecher. Trotz der mechanischen Probleme fühlten wir uns durch die schauspielerische Leistung gut durch das Abenteuer geleitet."
     
 summary: "Ein atmosphärisch dichter 'Theater-Escape-Room' in einer beeindruckenden Bergwerks-Kulisse. Die Live-Interaktion sorgt für einen hohen Gruselfaktor, allerdings trübten handwerkliche Schwächen bei den Mechanismen das ansonsten sehr solide Gesamterlebnis."
+facts:
+  players: "2–6 Personen"
+  duration: "90 Minuten"
+  difficulty: "Anspruchsvoll (4/5)"
+  age: "Ab 14 Jahren"
+  scare: "Spooky (Live-Schauspieler)"
+  theme: "Mystery"
+pros:
+  - "Beeindruckende Bergwerks-Location mit starker Architektur"
+  - "Gut ausgearbeitete Mystery-Story mit packendem rotem Faden"
+  - "Starke Integration des Gamemasters als Live-Charakter"
+cons:
+  - "Mehrere Mechanismen reagierten trotz richtiger Lösung unzuverlässig"
+  - "Einzelne Gedankensprünge bei den Rätseln schwer nachvollziehbar"
 ---

@@ -35,4 +35,18 @@ ratings:
     text: "Der Service war einwandfrei und sehr freundlich. Die Begrüßung und die Betreuung entsprachen voll den Erwartungen an eine gute Spielleitung. Da wir keine Hilfestellungen benötigten, können wir das Hinweissystem innerhalb des Spiels nicht im Detail bewerten."
     
 summary: "Ein solider Einsteiger-Raum im Universum der 'Die drei ???', der besonders durch die Einbindung der Original-Sprecher punktet. Aufgrund der räumlichen Enge und der Rätselstruktur empfehlen wir den Besuch jedoch mit einer deutlich kleineren Gruppe als sechs Personen."
+facts:
+  players: "2–6 Personen"
+  duration: "60 Minuten"
+  difficulty: "Einsteiger & Fortgeschrittene"
+  age: "Ab 14 Jahren (ab 8 mit Erw.)"
+  scare: "Kein Horror"
+  theme: "Detektiv & Magie"
+pros:
+  - "Originalstimmen der drei Detektive sorgen für starkes Fan-Feeling"
+  - "Logische, faire Rätsel – gut machbar für Einsteiger"
+  - "Freundliche und professionelle Betreuung vor Ort"
+cons:
+  - "Für sechs Personen deutlich zu klein und wenig parallel spielbar"
+  - "Sehr abruptes Ende und eher zweckmäßige Kulisse"
 ---

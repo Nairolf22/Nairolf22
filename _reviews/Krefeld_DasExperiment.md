@@ -35,4 +35,17 @@ ratings:
     text: "Der Service war hervorragend und die Spielleitung blieb konsequent in ihrer Rolle, was schon beim Empfang für die richtige Stimmung sorgte. Die punktgenauen Hilfestellungen und der entspannte Ausklang in der Sitzecke mit Kiwisaft haben das Erlebnis perfekt abgerundet."
     
 summary: "Ein extrem immersives Erlebnis in einer antarktischen Forschungsstation, das durch eine starke Atmosphäre, abwechslungsreiche Rätsel ohne viel Text und ein konsequentes Rollenspiel der Gamemaster überzeugt."
+facts:
+  players: "2–5 Personen"
+  duration: "ca. 90 Minuten"
+  difficulty: "Schwer (Fortgeschritten)"
+  age: "Ab 13 Jahren"
+  scare: "Kein Horror / Spannend"
+  theme: "Science-Fiction"
+pros:
+  - "Extrem starke Immersion schon vor dem Betreten des Gebäudes"
+  - "Abwechslungsreiche Rätsel ohne viel Text und starker Spielfluss"
+  - "Konsequentes Rollenspiel der Spielleitung und authentisches Labor"
+cons:
+  - "Kühle Raumtemperatur gehört zum Setting – entsprechend kleiden"
 ---

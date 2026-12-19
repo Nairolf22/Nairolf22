@@ -1,8 +1,9 @@
 ---
 layout: default
-title: "Escape Rooms in meiner Nähe finden: Die interaktive Test-Karte"
-description: "Interaktive Escape Room Karte für Deutschland: Finde getestete und empfohlene Escape Rooms sowie Outdoor Escape Games in deiner Nähe."
+title: "Escape Room Karte: Räume in deiner Nähe"
+description: "Interaktive Escape Room Karte für Deutschland & Schweiz: Finde getestete Indoor Escape Rooms und Outdoor Games mit Bewertungen in deiner Nähe."
 permalink: /karte/
+last_modified_at: 2026-12-19
 ---
 
 <style>
@@ -119,7 +120,7 @@ permalink: /karte/
     
     <div id="osm-wrapper" class="osm-placeholder">
         <div class="osm-content">
-            <h3>🔒 Einsatzkarte verschlüsselt</h3>
+            <h2><span aria-hidden="true">🔒</span> Einsatzkarte verschlüsselt</h2>
             <p>
                 Aus Datenschutzgründen wird die Karte von <strong>OpenStreetMap</strong> erst geladen, wenn Sie zustimmen.
                 Dabei werden Ihre IP-Adresse und Nutzungsdaten an die Server von OpenStreetMap übertragen.
@@ -135,15 +136,17 @@ permalink: /karte/
 <section class="archive-section">
     <div class="map-sort-bar">
         <div class="map-sort-controls">
-            <span style="color:#999; margin-right:6px; text-transform:uppercase; font-size:0.8rem; font-weight:bold;">Sortieren nach:</span>
-            <button class="btn-sort" onclick="sortRooms('name', this)">Name</button>
-            <button class="btn-sort" onclick="sortRooms('provider', this)">Anbieter</button>
-            <button class="btn-sort" onclick="sortRooms('rating', this)">Bewertung</button>
+            <span style="color:#bdbdbd; margin-right:6px; text-transform:uppercase; font-size:0.8rem; font-weight:bold;">Sortieren nach:</span>
+            <button type="button" class="btn-sort" data-sort="name" aria-pressed="false">Name</button>
+            <button type="button" class="btn-sort" data-sort="provider" aria-pressed="false">Anbieter</button>
+            <button type="button" class="btn-sort" data-sort="rating" aria-pressed="false">Bewertung</button>
         </div>
-        <span style="color:#aaa; font-size:0.82rem;">
-            Ortsunabhängige <strong>Online Escapes</strong> findest du im <a href="/archiv/" style="text-decoration:underline;">Fall-Archiv</a>.
+        <span style="color:#bdbdbd; font-size:0.82rem;">
+            Ortsunabhängige <strong>Online Escapes</strong> findest du auf der <a href="/online-escape-rooms/" style="text-decoration:underline;">Online-Escape-Übersicht</a>.
         </span>
     </div>
+
+    <h2 class="visually-hidden">Getestete Standorte im Kartenausschnitt</h2>
 
     {% assign map_reviews = site.reviews | where_exp: "item", "item.online != true" | where_exp: "item", "item.location.lat != nil and item.location.lng != nil" %}
 
@@ -203,7 +206,7 @@ permalink: /karte/
 
                     {% if review.badge %}
                         <div class="card-badge-image-container">
-                            <img src="/assets/images/{{ review.badge }}.png" class="card-badge-img" alt="Auszeichnung: {{ review.badge }}">
+                            <img src="/assets/images/{{ review.badge }}.webp" class="card-badge-img" alt="Auszeichnung: {{ review.badge }}" width="68" height="68" loading="lazy">
                         </div>
                     {% endif %}
                 </div>

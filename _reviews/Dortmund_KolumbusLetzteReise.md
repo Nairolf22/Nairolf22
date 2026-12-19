@@ -34,4 +34,18 @@ ratings:
     text: "Der allgemeine Service beim Empfang war solide. Die Präsenz des Gamemasters während des Spiels war jedoch ausbaufähig, da nicht bemerkt wurde, dass wir an einem falschen Schloss hantierten – hier wäre ein rechtzeitiger Hinweis wichtig gewesen."
 
 summary: "Ein solider Einsteiger-Raum mit stimmigem Entdecker-Flair durch passende Kisten-Details. Story-Lücken und ein durch technische Mängel holpriger Spielfluss verhindern jedoch eine Top-Bewertung. Ideal für kleine Gruppen von 2 bis 4 Personen ohne viel Rätselerfahrung."
+facts:
+  players: "2–5 Personen"
+  duration: "60 Minuten"
+  difficulty: "Mittel"
+  age: "Ab 14 Jahren (ab 12 mit Erw.)"
+  scare: "Kein Horror"
+  theme: "Abenteuer & Entdecker"
+pros:
+  - "Stimmiges Schiffswrack-Flair mit liebevollen Entdecker-Details"
+  - "Gut geeignet für kleine Einsteiger-Gruppen ohne viel Erfahrung"
+cons:
+  - "Sehr viele Standardschlösser bieten wenig Abwechslung"
+  - "Vorzeitig geöffnetes Schloss störte Spielfluss ohne Eingreifen"
+  - "Recht kleiner Raum wirkt schnell beengt; leichte Story-Lücken"
 ---

@@ -1,8 +1,9 @@
 ---
 layout: default
-title: "Die besten Escape Rooms: Unsere Top 5 Testsieger (Gesamtwertung)"
-description: "Die absoluten Spitzenreiter: Unsere Top 5 Testsieger mit der höchsten Gesamtwertung aus all unseren Escape Room Tests."
+title: "Top 5 Escape Rooms: Gesamtwertung"
+description: "Die Top 5 Escape Rooms mit der höchsten Gesamtwertung aus allen Tests – unbestechlich bewertet nach Atmosphäre, Story, Rätseln, Kulisse und Service."
 permalink: /hall-of-fame/top-rooms/
+last_modified_at: 2026-12-19
 ---
 
 {% assign ranked_rooms = "" %}

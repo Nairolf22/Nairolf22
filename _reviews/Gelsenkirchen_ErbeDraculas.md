@@ -35,4 +35,11 @@ ratings:
     score: 0.0
     text: ""
 summary: ""
+facts:
+  players: "2–6 Personen"
+  duration: "60 Minuten"
+  difficulty: "Schwer (85 %)"
+  age: "Ab 16 Jahren"
+  scare: "Leichter Grusel (60 %)"
+  theme: "Mystery & Vampir"
 ---

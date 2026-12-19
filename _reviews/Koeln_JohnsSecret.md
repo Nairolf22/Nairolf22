@@ -33,4 +33,11 @@ ratings:
     text: ""
     
 summary: ""
+facts:
+  players: "2–6 Personen"
+  duration: "60 Minuten"
+  difficulty: "Mittel (4/7)"
+  age: "Jugendliche & Erwachsene"
+  scare: "Kein Horror"
+  theme: "Bar & Geheimnis"
 ---

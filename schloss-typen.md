@@ -1,8 +1,11 @@
 ---
 layout: default
-title: "Escape Room Schlösser: Der Guide zu allen Schloss-Typen"
-description: "Vom klassischen Vorhängeschloss bis zum biometrischen Fingerabdruck-Scanner: Wir erklären alle gängigen Schloss-Typen in Escape Rooms und wie man sie knackt."
+title: "Escape Room Schlösser: Alle Typen & Tipps"
+description: "Vom Vorhängeschloss bis zum Fingerabdruck-Scanner: Wir erklären alle gängigen Escape-Room-Schlösser, ihre Mechanik und praktische Profi-Tipps."
 permalink: /schloss-typen/
+article_schema: true
+date_published: 2026-02-06
+last_modified_at: 2026-12-19
 ---
 
 <script type="application/ld+json">
@@ -47,7 +50,7 @@ permalink: /schloss-typen/
 
         <hr style="border: 0; border-top: 2px dashed #999; margin: 3rem 0;">
 
-        <h3 style="background: #333; color: #fff; padding: 5px 15px; text-transform: uppercase;">Die mechanischen Klassiker</h3>
+        <h2 style="background: #333; color: #fff; padding: 5px 15px; text-transform: uppercase; font-size: 1.17rem;">Die mechanischen Klassiker</h2>
 
         <div style="margin-top: 2rem;">
             <p><strong>🗝️ Schlüsselschloss</strong><br>
@@ -69,7 +72,7 @@ permalink: /schloss-typen/
 
         <hr style="border: 0; border-top: 1px solid #ccc; margin: 2rem 0;">
 
-        <h3 style="background: #333; color: #fff; padding: 5px 15px; text-transform: uppercase;">Spezielle & Historische Varianten</h3>
+        <h2 style="background: #333; color: #fff; padding: 5px 15px; text-transform: uppercase; font-size: 1.17rem;">Spezielle &amp; Historische Varianten</h2>
 
         <div style="margin-top: 2rem;">
             <p><strong>🏦 Tresorschloss</strong><br>
@@ -84,7 +87,7 @@ permalink: /schloss-typen/
 
         <hr style="border: 0; border-top: 1px solid #ccc; margin: 2rem 0;">
 
-        <h3 style="background: var(--rust-primary); color: #fff; padding: 5px 15px; text-transform: uppercase;">High-Tech & Sensorik</h3>
+        <h2 style="background: var(--rust-primary); color: #fff; padding: 5px 15px; text-transform: uppercase; font-size: 1.17rem;">High-Tech &amp; Sensorik</h2>
 
         <div style="margin-top: 2rem;">
             <p><strong>🧲 Magnetschloss (Reed-Kontakte)</strong><br>
@@ -96,6 +99,20 @@ permalink: /schloss-typen/
             <p><strong>☝️ Fingerabdruck- & Biometrie-Schloss</strong><br>
             Häufig in Sci-Fi oder Agenten-Szenarien. Meistens muss man erst den "Abdruck" eines Dritten im Raum finden (z.B. auf einer Folie), um den Sensor zu überlisten.</p>
         </div>
+
+<section class="faq-section" aria-labelledby="faq-heading">
+<h2 id="faq-heading">Häufige Fragen zu Escape-Room-Schlössern</h2>
+<div class="faq-list">
+<details class="faq-item" open>
+<summary>Wie öffnet man ein Richtungsschloss im Escape Room?</summary>
+<div class="faq-answer"><p>Ein Richtungsschloss (Directional Lock) muss vor jeder neuen Eingabe durch zwei- bis dreimaliges Zusammendrücken des Bügels zurückgesetzt (geresettet) werden. Danach bewegt man den mittleren Knopf nacheinander in die gesuchten Richtungen (Oben, Unten, Links, Rechts) und zieht am Bügel.</p></div>
+</details>
+<details class="faq-item">
+<summary>Welche Schloss-Typen kommen in Escape Rooms am häufigsten vor?</summary>
+<div class="faq-answer"><p>Neben klassischen Schlüssel- und Zahlenschlössern (3- bis 5-stellig) kommen häufig Buchstaben-/Wortschlösser, Richtungsschlösser, Tresor-Drehschlösser, elektronische PIN-Keypads sowie unsichtbare RFID- und Magnetschlösser zum Einsatz.</p></div>
+</details>
+</div>
+</section>
 
         <div style="margin-top: 3rem; padding: 20px; border: 2px solid var(--rust-primary); text-align: center; background: rgba(255,255,255,0.8); transform: rotate(1deg); box-shadow: 5px 5px 15px rgba(0,0,0,0.1);">
             <p><strong>Bereit, deine Fähigkeiten an echten Schlössern zu testen?</strong></p>

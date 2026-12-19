@@ -35,4 +35,18 @@ ratings:
     score: 3.5
     text: "Der Gamemaster war sehr aufmerksam und begleitete den Spielfluss gut. Wenn Hinweise nötig waren, kamen diese passgenau und ohne, dass man explizit danach fragen musste. Abzüge gibt es lediglich für das Onboarding: Das Personal blieb völlig „Out-of-Character“, es gab keine immersive Einführung in die Rolle, sondern man stand lediglich vor der Tür und bekam die Standard-Einweisung."
 summary: "Ein klassischer Escape Room der ersten Generation, der vor allem durch seine abwechslungsreichen und fairen Rätsel überzeugt. Das 1989er-Büro-Szenario leidet jedoch unter einer mangelnden atmosphärischen Inszenierung: Es fehlen Sound- und Lichteffekte, die Story verläuft ohne Überraschungen und die Kulisse wirkt leider an vielen Stellen stark abgenutzt und teils defekt. Auch der ansonsten aufmerksame Gamemaster kann das mangelnde, nicht-immersive Onboarding im Vorfeld nicht ganz ausgleichen."
+facts:
+  players: "2–6 Personen"
+  duration: "60 Minuten"
+  difficulty: "Fortgeschritten"
+  age: "Ab 14 Jahren (ab 8/10 mit Erw.)"
+  scare: "Kein Horror"
+  theme: "Krimi (1989)"
+pros:
+  - "Faire, abwechslungsreiche Rätsel mit klarem rotem Faden"
+  - "Aufmerksamer Gamemaster mit passgenauen Hinweisen"
+cons:
+  - "Stark abgenutzte, teils defekte Ausstattung und fehlendes Sounddesign"
+  - "Mangelhafte Raumvorbereitung (offenes Schloss und Hinweis zu Beginn)"
+  - "Unpersönliche Einführung ohne Rolle; vorhersehbare Story"
 ---

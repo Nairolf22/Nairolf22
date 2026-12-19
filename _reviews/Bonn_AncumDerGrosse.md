@@ -33,4 +33,17 @@ ratings:
     text: "Unser Gamemaster war sehr freundlich und sichtlich mit Leidenschaft dabei. Die Einführung war stimmig und die Tipps während des Spiels kamen genau im richtigen Moment, um kleine Hänger zu überbrücken, ohne die Lösung vorwegzunehmen. Die Begleitung vor und nach dem Spiel entsprach einem guten Standard."
     
 summary: "Ancum - Der Große ist ein immersives Erlebnis in Bonn. Mit seiner bombastischen Kulisse und den innovativen Rätseln bietet er ein Rätseln auf Top-Niveau, das man sich als Escape-Room-Fan nicht entgehen lassen sollte."
+facts:
+  players: "2–7 Personen (empf. max. 6)"
+  duration: "60 Minuten"
+  difficulty: "Fortgeschritten"
+  age: "Ab 14 Jahren (ab 12 mit Erw.)"
+  scare: "Kein Horror"
+  theme: "Magie & Illusion"
+pros:
+  - "Atemberaubende, handwerklich sehr detailverliebte Kulisse"
+  - "Moderne, schlossarme Rätsel mit vielen parallelen Aufgaben"
+  - "Sehr dichte Atmosphäre durch Licht- und Sounddesign"
+cons:
+  - "Klassisches Fantasy-Szenario ohne größere Story-Überraschungen"
 ---

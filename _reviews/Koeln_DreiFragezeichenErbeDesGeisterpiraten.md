@@ -35,4 +35,18 @@ ratings:
     text: "Der Service war professionell und sehr sympathisch. Besonders beeindruckt hat uns das ehrliche und transparente Erwartungsmanagement. Dass direkt kommuniziert wurde, wie dieser Raum im Vergleich zu anderen Räumen des Anbieters einzuordnen ist, empfanden wir als sehr fair und kundenorientiert. Wir fühlten uns gut aufgehoben und die Kommunikation war durchweg sauber und freundlich."
     
 summary: "Ein „Die Drei ???“-Raum mit gelungener Immersion und abwechslungsreichem Rätseldesign - kein spezialgelagerter Sonderfall, aber durchaus raffiniert. Während die Story eher als funktionaler Rahmen dient, punktet das Erlebnis durch eine gelungene Mischung aus unterschiedlichen Rätselmechaniken."
+facts:
+  players: "2–6 Personen"
+  duration: "60 Minuten"
+  difficulty: "Einsteiger & Fortgeschrittene"
+  age: "Ab 14 Jahren (ab 8 mit Erw.)"
+  scare: "Kein Horror / Leicht schaurig"
+  theme: "Detektiv & Piraten"
+pros:
+  - "Stimmige Hafenkneipen-Atmosphäre mit authentischen Details"
+  - "Abwechslungsreiche Mechaniken von Magneten bis Geschicklichkeit"
+  - "Sympathischer Service mit ehrlichem Erwartungsmanagement"
+cons:
+  - "Story bleibt eher funktionaler Rahmen im Hintergrund"
+  - "Moderater Schwierigkeitsgrad und schlichtes Kneipenmotiv"
 ---

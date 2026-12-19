@@ -1,8 +1,9 @@
 ---
 layout: default
-title: Die Top 5 der Immersion
-description: "Die immersivsten Escape Rooms: Unsere Top 5 Spiele, bei denen du alles um dich herum vergisst."
+title: "Top 5 Escape Rooms: Beste Immersion"
+description: "Die immersivsten Escape Rooms im Test: Unsere Top 5 Spiele mit dichter Atmosphäre, Sounddesign und glaubwürdiger Kulisse zum kompletten Eintauchen."
 permalink: /hall-of-fame/top-immersion/
+last_modified_at: 2026-12-19
 ---
 
 {% assign ranked_rooms = "" %}

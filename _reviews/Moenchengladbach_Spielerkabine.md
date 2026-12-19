@@ -38,4 +38,18 @@ ratings:
     text: "Der Gamemaster war gewohnt freundlich und professionell. Positiv hervorzuheben ist, dass vorab gefragt wurde, wie wir die Hinweisgabe wünschen (ob wir erst mal laufen gelassen werden wollen). Da wir sehr schnell durchkamen (ca. 32 Minuten), war ein Eingreifen kaum nötig, aber die Betreuung war absolut solide. Außerdem wurde realistisches Erwartungsmanagement betrieben, da dies tatsächlich der schwächste Raum im Timebreak Mönchengladbach ist."
     
 summary: "Ein solider Raum der ersten Generation, der vor allem für Fußballfans und Einsteiger geeignet ist. Für erfahrene Gruppen ist er etwas zu einfach und erzählerisch zu dünn, punktet aber durch charmante Details und einen guten Service."
+facts:
+  players: "4–7 Personen"
+  duration: "60 Minuten"
+  difficulty: "Leicht bis mittel"
+  age: "Ab 12 Jahren"
+  scare: "Kein Horror"
+  theme: "Fußball / Sport"
+pros:
+  - "Nette RFID- und Magnet-Details in charmantem Kabinen-Setting"
+  - "Professioneller Gamemaster mit ehrlichem Erwartungsmanagement"
+cons:
+  - "Kaum echte Story oder narrative Entwicklung"
+  - "Sichtbare Technik, defekter LED-Streifen und karges Büro"
+  - "Für erfahrene Gruppen zu einfach und teils viel Suchen & Finden"
 ---

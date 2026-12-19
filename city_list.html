@@ -1,43 +1,46 @@
 ---
 layout: default
-title: "Alle Städte im Überblick"
-description: "Escape Rooms nach Stadt: Regionale Übersicht all unserer getesteten Escape Rooms in Deutschland."
+title: "Escape Rooms nach Stadt: Alle Test-Orte"
+description: "Alle Städte mit getesteten Escape Rooms im Überblick: Finde ehrliche Tests, Rankings und Geheimtipps für Dorsten, Köln, Mönchengladbach, Dortmund & Co."
 permalink: /city/
+last_modified_at: 2026-12-19
 ---
 
 <div class="review-dossier">
     
     <div class="mission-briefing">
         <h1>Regionale Archive</h1>
-        <h3>// WÄHLEN SIE EINEN EINSATZORT</h3>
-        <p>
-            Unsere Agenten waren in ganz Deutschland unterwegs. 
-            Hier finden Sie alle Städte, in denen wir bereits Akten angelegt haben.
+        <p class="briefing-kicker">// WÄHLEN SIE EINEN EINSATZORT</p>
+        <p class="seo-text">
+            Unsere Agenten waren in ganz Deutschland und in der Schweiz unterwegs. 
+            Hier findest du alle Städte, für die wir bereits abgeschlossene Testberichte und lokale Rankings erstellt haben.
         </p>
     </div>
 
-    <hr style="border: 0; border-top: 2px dashed #444; margin: 3rem 0;">
+    <hr style="border: 0; border-top: 2px dashed #444; margin: 2.5rem 0;">
+
+    <h2 class="city-hub-grid-heading">Städte-Übersicht</h2>
 
     <div class="card-grid">
         
-        {% assign city_pages = site.pages | where_exp: "item", "item.city" | sort: "city" %}
+        {% assign city_pages = site.pages | where_exp: "item", "item.city" | where_exp: "item", "item.noindex != true" | sort: "city" %}
 
-        {% for page in city_pages %}
+        {% for cpage in city_pages %}
             
-            {% assign city_name = page.city %}
+            {% assign city_name = cpage.city %}
             {% assign city_reviews = site.reviews | where: "location.city", city_name | where_exp: "item", "item.online != true" %}
             {% assign room_count = city_reviews.size %}
             {% assign first_room = city_reviews | first %}
             
-            <a href="{{ page.url }}" class="room-card-link">
+            <a href="{{ cpage.url }}" class="room-card-link">
                 <article class="room-card">
                     <div class="card-image-wrapper">
                         {% if first_room.thumbnail %}
-                            <img src="/assets/images/{{ first_room.thumbnail }}" alt="{{ city_name }}" style="object-fit: cover; filter: sepia(0.3) contrast(1.1);">
+                            <img src="/assets/images/{{ first_room.thumbnail }}" alt="{{ city_name }}" width="400" height="200" loading="lazy" style="object-fit: cover; filter: sepia(0.3) contrast(1.1);">
                         {% elsif first_room.images[0] %}
-                             <img src="/assets/images/{{ first_room.images[0] }}" alt="{{ city_name }}" style="object-fit: cover; filter: sepia(0.3) contrast(1.1);">
+                            <img src="/assets/images/{{ first_room.images[0] }}" alt="{{ city_name }}" width="400" height="200" loading="lazy" style="object-fit: cover; filter: sepia(0.3) contrast(1.1);">
                         {% else %}
-                             <img src="/assets/images/ui/no-signal.jpg" alt="{{ city_name }}">
+                            <img src="/assets/images/ui/no-signal.jpg" alt="{{ city_name }}" width="400" height="200" loading="lazy">
                         {% endif %}
                         
                         <div class="rating-badge" style="background: var(--rust-primary); color: #fff; border: none;">
@@ -55,8 +58,8 @@ permalink: /city/
                             Zeige alle getesteten Escape Rooms und Erfahrungsberichte aus dem Raum {{ city_name }}.
                         </p>
                         
-                        <span style="display: inline-block; margin-top: 15px; font-weight: bold; color: var(--rust-primary); font-size: 0.8rem;">
-                            >> ARCHIV ÖFFNEN
+                        <span style="display: inline-block; margin-top: 15px; font-weight: bold; color: #ffb74d; font-size: 0.8rem;">
+                            &raquo; ARCHIV ÖFFNEN
                         </span>
                     </div>
                 </article>
@@ -66,11 +69,9 @@ permalink: /city/
 
     </div>
 
-    <div style="margin-top: 4rem; text-align: center;">
-        <p style="color: #888; font-family: 'Courier New'; font-size: 0.9rem;">
-            // Sie suchen etwas anderes?
-        </p>
-        <a href="/karte/" class="btn-back" style="margin-top: 10px;">Zur interaktiven Karte</a>
+    <div style="margin-top: 3rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+        <a href="/escape-rooms-nrw/" class="btn-back">Escape Rooms NRW &amp; Ruhrgebiet</a>
+        <a href="/karte/" class="btn-back">Zur interaktiven Karte</a>
     </div>
 
 </div>

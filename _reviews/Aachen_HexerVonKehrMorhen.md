@@ -32,4 +32,11 @@ ratings:
     score: 0
     text: ""
 summary: ""
+facts:
+  players: "4–10 Personen"
+  duration: "60 Minuten"
+  difficulty: "Mittel bis schwer"
+  age: "Ab 14 Jahren"
+  scare: "Kein Horror / Düster"
+  theme: "Fantasy"
 ---

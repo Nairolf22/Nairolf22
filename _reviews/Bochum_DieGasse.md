@@ -32,4 +32,17 @@ ratings:
     text: "Der Service und die Spielleitung waren überaus freundlich, sympathisch und professionell. Es gab keine ungefragten Tipps; stattdessen kamen Hinweise genau im richtigen Moment und auf sehr angenehme Weise. Auch das Vor- und Nachgespräch war rundum gelungen. Ein witziges Detail war der aufgedrückte Stempel auf dem Arm, der aussah wie ein Brandmal. Ein erstklassiger Service, dem zur absoluten Bestnote lediglich die völlig verrückte Fan-Leidenschaft vereinzelter Ausnahme-Gamemaster fehlte."
     
 summary: "Die Gasse im Rätselraum Ruhrpott ist ein rundum fantastisches Rätselerlebnis. Mit herausragender Kulisse, extrem abwechslungsreichen Rätseln und grandiosen Überraschungen taucht man tief in eine magische Welt ein. Ein absolutes Highlight für jeden Escape-Room-Fan."
+facts:
+  players: "4–6 Personen"
+  duration: "90 Minuten"
+  difficulty: "Schwer (Profis)"
+  age: "Ab 16 Jahren"
+  scare: "Kein Horror / Mystisch"
+  theme: "Magie & Fantasy"
+pros:
+  - "Extrem abwechslungsreiche, faire Rätsel mit starkem Spielfluss"
+  - "Detailverliebte magische Kulisse ohne sichtbare Technik"
+  - "Spannende Story mit unerwarteten Wendungen und Wow-Momenten"
+cons:
+  - "Stellenweise etwas laute Hintergrundgeräusche (Grillen/Frösche)"
 ---

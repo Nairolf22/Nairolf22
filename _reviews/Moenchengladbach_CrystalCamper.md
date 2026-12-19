@@ -34,4 +34,18 @@ ratings:
     text: "Wir wurden angemessen Empfangen. Nach der üblichen Einleitung ging es auch direkt in den Camper. Wir waren über ein Funkgerät mit der Spielleitung verbunden. In diesem Fall gingen die Rätsel alle extrem schnell von der Hand und wir sind eine sehr lange Zeit daran gescheitert ein letztes Rätsel zu finden. (Das lag aber eher an uns.) Dadurch war es eine ganze Zeit lag frustrierend, dass wir nicht weiter kamen. Im Nachgang konnten wir aber gut verstehen, dass die Spielleitung aufgrund der sonst extrem schnellen Vorgehensweise keinen Hinweis geben wollte, da wir selbst mit 10 Minuten Suche noch nach gut 30 Minuten aus dem Raum raus waren."
     
 summary: "Ein etwas älterer Raum, der aber noch immer mit Charme und Breaking-Bad-Nostalgie aufwartet."
+facts:
+  players: "2–4 Personen"
+  duration: "60 Minuten"
+  difficulty: "Leicht bis mittel"
+  age: "Ab 12 Jahren"
+  scare: "Kein Horror"
+  theme: "Krimi / Wohnmobil"
+pros:
+  - "Spielt tatsächlich in einem schräg stehenden US-Camper"
+  - "Starkes Breaking-Bad-Flair mit authentischer Einrichtung"
+  - "Faire Spielleitung mit passender Einschätzung des Spieltempos"
+cons:
+  - "Etwas ältere, überwiegend klassische Zahlenschloss-Rätsel"
+  - "Für erfahrene Teams recht schnell lösbar"
 ---

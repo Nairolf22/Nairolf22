@@ -1,8 +1,11 @@
 ---
 layout: default
-title: "Escape Room Rätsel-Typen: Logik, Haptik & Teamwork"
-description: "Welche Aufgaben erwarten mich? Von 'Suchen & Finden' bis zu High-Tech-Sensoren. Eine Übersicht der gängigsten Rätselarten in Escape Rooms."
+title: "Escape Room Rätsel-Arten: Die 5 Typen"
+description: "Welche Aufgaben erwarten mich im Escape Room? Von Suchen & Finden über Logik und Haptik bis zu High-Tech-Sensoren – alle 5 Rätsel-Arten erklärt."
 permalink: /arten-von-raetseln/
+article_schema: true
+date_published: 2026-02-01
+last_modified_at: 2026-12-19
 ---
 
 <script type="application/ld+json">
@@ -48,9 +51,9 @@ permalink: /arten-von-raetseln/
         <hr style="border: 0; border-top: 2px dashed #999; margin: 3rem 0;">
 
         <div style="margin-bottom: 3rem;">
-            <h3 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px;">
-                1. Search & Find (Suchen & Finden)
-            </h3>
+            <h2 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px; font-size: 1.17rem;">
+                1. Search &amp; Find (Suchen &amp; Finden)
+            </h2>
             <p>
                 Der Klassiker, besonders in <a href="/was-ist-ein-escape-room/" style="color: #666; text-decoration: underline;">Generation 1.0 Räumen</a>. Bevor man etwas lösen kann, muss man die Teile dafür haben. Oft sucht ihr hier direkt nach dem passenden Schlüssel für eines der <a href="/schloss-typen/" style="color: #666; text-decoration: underline;">mechanischen Schlösser</a>.
             </p>
@@ -65,9 +68,9 @@ permalink: /arten-von-raetseln/
         </div>
 
         <div style="margin-bottom: 3rem;">
-            <h3 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px;">
-                2. Logik & Deduktion
-            </h3>
+            <h2 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px; font-size: 1.17rem;">
+                2. Logik &amp; Deduktion
+            </h2>
             <p>
                 Hier rauchen die Köpfe. Diese Rätsel erfordern keine körperliche Geschicklichkeit, sondern reines Nachdenken. Das Ergebnis ist meist ein Zahlencode.
             </p>
@@ -82,9 +85,9 @@ permalink: /arten-von-raetseln/
         </div>
 
         <div style="margin-bottom: 3rem;">
-            <h3 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px;">
-                3. Haptik & Geschicklichkeit
-            </h3>
+            <h2 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px; font-size: 1.17rem;">
+                3. Haptik &amp; Geschicklichkeit
+            </h2>
             <p>
                 Weg vom Papier, hin zum Anfassen. Diese Aufgaben machen oft am meisten Spaß, weil man physisch mit dem Raum interagiert.
             </p>
@@ -96,9 +99,9 @@ permalink: /arten-von-raetseln/
         </div>
 
         <div style="margin-bottom: 3rem;">
-            <h3 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px;">
+            <h2 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px; font-size: 1.17rem;">
                 4. Kommunikation (Team-Split)
-            </h3>
+            </h2>
             <p>
                 Die Königsdisziplin und ein Kernpunkt unserer <a href="/philosophie/" style="color: var(--rust-primary); text-decoration: underline;">Spiel-Philosophie</a>.
             </p>
@@ -108,9 +111,9 @@ permalink: /arten-von-raetseln/
         </div>
 
         <div style="margin-bottom: 3rem;">
-            <h3 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px;">
-                5. Tech & "Magie" (Sensorik)
-            </h3>
+            <h2 style="color: var(--rust-primary); text-transform: uppercase; border-left: 5px solid var(--rust-primary); padding-left: 15px; font-size: 1.17rem;">
+                5. Tech &amp; &bdquo;Magie&ldquo; (Sensorik)
+            </h2>
             <p>
                 In modernen Räumen (Gen 2.0 & 3.0) gibt es oft gar keine <a href="/schloss-typen/" style="color: #666; text-decoration: underline;">sichtbaren Schlösser</a> mehr. Die Technik ist in den Wänden versteckt.
             </p>
@@ -120,6 +123,20 @@ permalink: /arten-von-raetseln/
                 <li><strong>Sound:</strong> Klopfe einen Rhythmus oder mache ein bestimmtes Geräusch.</li>
             </ul>
         </div>
+
+<section class="faq-section" aria-labelledby="faq-heading">
+<h2 id="faq-heading">Häufige Fragen zu Escape-Room-Rätseln</h2>
+<div class="faq-list">
+<details class="faq-item" open>
+<summary>Welche Arten von Rätseln gibt es im Escape Room?</summary>
+<div class="faq-answer"><p>Zu den wichtigsten Rätseltypen im Escape Room gehören Suchen &amp; Finden (Search &amp; Find), Logik- und Deduktionsrätsel, Kommunikations- und Team-Aufgaben, haptische Geschicklichkeitsrätsel sowie moderne Sensor- und Magnet-Mechanismen.</p></div>
+</details>
+<details class="faq-item">
+<summary>Braucht man Vorwissen für Escape Room Rätsel?</summary>
+<div class="faq-answer"><p>Nein. Gute Escape Rooms sind so konzipiert, dass alle benötigten Hinweise, Codes und Entschlüsselungstabellen direkt im Raum zu finden sind. Gefragt sind Beobachtungsgabe, logisches Kombinieren und Kommunikation im Team.</p></div>
+</details>
+</div>
+</section>
 
         <hr style="border: 0; border-top: 2px solid #333; margin: 3rem 0;">
 
@@ -132,7 +149,6 @@ permalink: /arten-von-raetseln/
                     >> FINDE EINEN RAUM IN DEINER NÄHE
                 </a>
             </p>
-            <hr style="border: 0; border-top: 2px solid #333; margin: 3rem 0;">
             <p style="margin: 0; font-weight: bold; font-size: 1.1rem;">
                 Du hast das Rätsel gelöst, aber das Schloss geht nicht auf?
             </p>
