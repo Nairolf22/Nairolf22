@@ -201,13 +201,6 @@ title: "Escape Room Tests & Bewertungen"
 {% assign top_three = finished_reviews | sort_by_rating %}
 {% assign indexed_cities = site.pages | where_exp: "item", "item.city" | where_exp: "item", "item.noindex != true" %}
 
-{% assign total_score_sum = 0.0 %}
-{% for rev in finished_reviews %}
-  {% assign r_avg = rev | review_avg %}
-  {% assign total_score_sum = total_score_sum | plus: r_avg %}
-{% endfor %}
-{% assign archive_mean = total_score_sum | divided_by: finished_reviews.size | round: 1 %}
-
 <section class="mission-briefing">
     <h1>Einsatz-Briefing: Escape Room Analysen &amp; Tests</h1>
     <div class="seo-text">
@@ -217,25 +210,6 @@ title: "Escape Room Tests & Bewertungen"
         </p>
     </div>
 </section>
-
-<div class="home-stats-bar" aria-label="Archiv-Kennzahlen">
-    <div class="home-stat-item">
-        <span class="home-stat-value">{{ finished_reviews.size }}</span>
-        <span class="home-stat-label">Getestete Spiele</span>
-    </div>
-    <div class="home-stat-item">
-        <span class="home-stat-value">{{ indexed_cities.size }}</span>
-        <span class="home-stat-label">Getestete Städte</span>
-    </div>
-    <div class="home-stat-item">
-        <span class="home-stat-value">★ {{ archive_mean }}</span>
-        <span class="home-stat-label">Ø Bewertung / 5</span>
-    </div>
-    <div class="home-stat-item">
-        <span class="home-stat-value">3</span>
-        <span class="home-stat-label">Kategorien</span>
-    </div>
-</div>
 
 {% if next_planned %}
 <section class="latest-case-section">

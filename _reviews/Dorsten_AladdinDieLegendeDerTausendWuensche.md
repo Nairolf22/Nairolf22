@@ -39,7 +39,7 @@ summary: "„Aladdin“ ist leider ein Paradebeispiel für verschenktes Potenzia
 facts:
   players: "2–6 Personen"
   duration: "90 Minuten"
-  difficulty: "Schwer (4,5/5)"
+  difficulty: "Schwer"
   age: "Ab 12 Jahren"
   scare: "Kein Horror / Familienfreundlich"
   theme: "Abenteuer (1001 Nacht)"
